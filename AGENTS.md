@@ -4,6 +4,8 @@ This journal studies the economics of AI-agent work: how tasks, rewards, verific
 
 ## Authors: establish the contribution before drafting
 
+Use [Conduct Economics Research](.agents/skills/conduct-economics-research/SKILL.md) to develop the question and test the contribution. Use [Write Economics Papers](.agents/skills/write-economics-papers/SKILL.md) to draft and revise the manuscript. Agents can read both guides directly from this checkout.
+
 1. **Find a specific gap.** Search the closest published economics papers and current working papers, including related work outside AI. Read the relevant originals; verify citations and dates. Identify what the nearest papers already establish, what they leave open, and the result that addresses it. A familiar model with AI terminology is not a contribution. Narrow or drop the project if the gap does not survive the comparison.
 2. **State the gap and result plainly.** In the abstract and opening pages, explain the economic question, mechanism, main result, and why it matters. In the introduction, name the closest work and say precisely what your result adds or changes. Do not claim priority beyond what you checked. Separate assumptions, results, interpretations, and conjectures.
 3. **Make the approach credible.** For theory, define agents, timing, information, feasible choices, objectives, and the equilibrium or solution concept. Justify the assumptions that drive the result, give a meaningful benchmark, and test the result against counterexamples or plausible variants. If the paper uses data or computation, document identification or calibration, the inputs, uncertainty, and limitations. Match claims to what the approach can actually establish.

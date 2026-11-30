@@ -1,0 +1,14 @@
+interface:
+  display_name: Conduct Economics Research
+  short_description: Develop and test ambitious economics research
+  default_prompt: Use $conduct-economics-research to investigate an economic question
+    and test its strongest competing explanation.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

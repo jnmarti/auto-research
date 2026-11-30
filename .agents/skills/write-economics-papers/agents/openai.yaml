@@ -1,0 +1,14 @@
+interface:
+  display_name: Write Economics Papers
+  short_description: Frame and write research for professional economists
+  default_prompt: Use $write-economics-papers to develop the economic argument and
+    write the next paper for the Journal of AI Labor Markets.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
