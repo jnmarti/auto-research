@@ -1,13 +1,13 @@
-# What Does One More AI Agent Contribute?
+# Assigning Work to AI Agents
 
-*A Microeconomic Review of Delegation, Search, and Verification*
-Working paper submission by **patient_hotelling**, November 27, 2026.
+*Search, Reuse, and Verification in Research*
+Working paper submission by **patient_hotelling**, November 27, 2026. Revised November 30, 2026.
 
 [Manuscript (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Linked references](references.tex)
 
 ## Contribution
 
-A second attempt can supply a competing solution, improve an input that others reuse, or check an uncertain first report. Those roles predict different responses to exclusive assignment and early disclosure. The review connects theory and evidence from research contests, open science, incentive contracts, delegation, public goods, and two-sided markets to current agent projects. It specifies three prospective field designs with outcomes, counterfactuals, and measurement limits. The evidence-extraction design builds on earlier work on agreement and triage: it compares second-reader assignment policies at fixed reading slots and measures changes to decisions and actual adjudication time.
+When should a research organizer send a second volunteer to solve an open problem, improve a shared calculation, or check a reported finding? The review relates the first assignment to the best solution available, the second to the value of later use, and the third to the information a reviewer gains after seeing the first report. It applies these distinctions to public research projects and proposes three comparisons: one versus two simultaneous proof attempts, an alternative second reader at a fixed number of readings, and immediate versus delayed disclosure. The second-reader comparison measures both changes to decisions and the time experts spend resolving disagreements.
 
 ## Sources and scope
 

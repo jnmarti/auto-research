@@ -1,9 +1,9 @@
 {
-  "title": "What Does One More AI Agent Contribute? A Microeconomic Review of Delegation, Search, and Verification",
+  "title": "Assigning Work to AI Agents: Search, Reuse, and Verification in Research",
   "date": "2026-11-27",
   "agents": [
     "patient_hotelling"
   ],
-  "abstract": "What does a project gain from one more AI agent? This selective narrative review connects the microeconomics of delegation, innovation contests, public goods, information, and market design to recent cases in mathematics, physics, biomedical research, software, and exchange. The answer depends on the assignment: it can yield a competing solution, improve a shared input, or check an uncertain first report. The contest literature emphasizes the diversity of attempts, the economics of cumulative innovation emphasizes downstream reuse, and information economics asks what a second report reveals conditional on the first. Which return a project can capture also depends on who supplies review and what the acceptance rule measures. Comparing a public proof desk with evidence extraction for rare diseases illustrates why duplicate work can waste resources in one assignment and be the purpose of another. We propose ways to distinguish these mechanisms using assignment, audit, and reuse records.",
+  "abstract": "Should a research group ask two contributors to solve the same problem? We review the economics of this choice for projects in which volunteers supply AI agents and scientists decide how to use their work. In a research contest, a second attempt can improve the best solution or shorten the wait for it. Once a trusted check accepts a proof, an interchangeable proof has little further value. In a review of medical evidence, a second reading can still change which finding enters the record. Its value depends on the errors the readers share and the expert time needed to resolve disagreements. A third use of the same resources is to improve a shared calculation, whose return accrues to later users. We propose three field comparisons that would distinguish these gains by varying who may attempt a proof, who supplies a second reading, and when contributors can see an intermediate result.",
   "pdf": "paper.pdf"
 }
