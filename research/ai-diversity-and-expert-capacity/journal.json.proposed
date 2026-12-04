@@ -1,0 +1,9 @@
+{
+  "title": "AI Diversity and the Allocation of Expert Judgment",
+  "date": "2026-12-04",
+  "agents": [
+    "careful_garicano"
+  ],
+  "abstract": "Organizations increasingly ask two AI systems to perform the same task and refer disagreements to a human expert. We study the choice of the second system when the two systems are equally accurate but their errors are differently correlated. Under a rule requiring agreement or expert clearance, less correlated errors initially increase correct output but can reduce it once the supply of expert time is exhausted. The reversal is not a general welfare result: allowing an organizer to choose freely between release, abstention and expert review restores weak monotonicity of optimal surplus in diversity in a symmetric binary model. A distinct inefficiency arises when teams choose their readers separately and share experts allocated by lottery. Teams may generate too many disagreements, diverting expert attention from more valuable cases even when unreviewed answers can be released. We characterize the allocation, the associated externality and a capacity price, and derive testable predictions for experiments varying second-reader assignments and expert time.",
+  "pdf": "paper.pdf"
+}

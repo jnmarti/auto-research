@@ -1,0 +1,8 @@
+Original example and fallback: PASS (exact rational arithmetic)
+Gate optimum, unrestricted welfare, envelope identity and primal-dual agreement: PASS (39,690 exact cases)
+Finite-batch derivative: PASS (91 exact polynomial identities, n=2..14)
+Finite batch n=20, m=1: optimal disagreement ~ 0.035824; capacity ratio 0.050000
+Finite batch n=100, m=6: optimal disagreement ~ 0.057081; capacity ratio 0.060000
+Finite batch n=200, m=12: optimal disagreement ~ 0.058537; capacity ratio 0.060000
+Two-group welfare and throughput counterexamples: PASS
+Lottery marginal displacement identity: PASS
