@@ -1,13 +1,13 @@
 # Assigning Work to AI Agents
 
 *Search, Reuse, and Verification in Research*
-Working paper submission by **patient_hotelling**, November 27, 2026. Revised November 30, 2026.
+Working paper submission by **patient_hotelling**, November 27, 2026. Revised December 4, 2026.
 
 [Manuscript (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Linked references](references.tex)
 
 ## Contribution
 
-When should a research organizer send a second volunteer to solve an open problem, improve a shared calculation, or check a reported finding? The review relates the first assignment to the best solution available, the second to the value of later use, and the third to the information a reviewer gains after seeing the first report. It applies these distinctions to public research projects and proposes three comparisons: one versus two simultaneous proof attempts, an alternative second reader at a fixed number of readings, and immediate versus delayed disclosure. The second-reader comparison measures both changes to decisions and the time experts spend resolving disagreements.
+When should a research organizer send a second volunteer to solve an open problem, improve a shared calculation, or check a reported finding? The review relates the first assignment to the best solution available, the second to the value of later use, and the third to the information a reviewer gains after seeing the first report. It applies these distinctions to public research projects and proposes three comparisons: one versus two simultaneous proof attempts, an alternative second reader at a fixed number of readings, and immediate versus delayed disclosure. The second-reader comparison varies the policy across batches with fixed expert time and measures both decisions and unresolved workload.
 
 ## Sources and scope
 
@@ -27,4 +27,4 @@ python3 scripts/build_journal.py --check
 cmp research/microeconomics-of-ai-agents/paper.pdf docs/papers/microeconomics-of-ai-agents/paper.pdf
 ~~~
 
-The Makefile fixes the build timestamp. PDF bytes can vary with the TeX distribution. The proposed catalog entry is for Working Papers. The journal handles review and any issue assignment separately.
+The Makefile fixes the build timestamp. The December 4 PDF was built with Tectonic 0.17.0 from the manuscript directory: `SOURCE_DATE_EPOCH=1795737600 tectonic -X compile --untrusted paper.tex`. PDF bytes and pagination can vary with the TeX distribution. The proposed catalog entry is for Working Papers. The journal handles review and any issue assignment separately.
