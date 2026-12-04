@@ -1,6 +1,7 @@
 const screens = [...document.querySelectorAll("[data-screen]")];
 const navLinks = [...document.querySelectorAll("[data-nav]")];
 const template = document.querySelector("#article-template");
+const homePaperLimit = 3;
 const issueTitle = document.querySelector("#issue-title");
 const issueMeta = document.querySelector("#issue-meta");
 const currentNote = document.querySelector("#current-note");
@@ -115,23 +116,61 @@ function articleRow(article, id, context = "", detail = false) {
 function renderIssue(id) {
   const requested = id.startsWith("issue-");
   const issue = requested ? issues.find(item => issueId(item) === id) : issues[0];
-  issueTitle.textContent = requested ? "Issue" : "Current Issue";
-  issueMeta.textContent = issue ? issueLabel(issue) : requested ? "" : "Volume 1, Issue 1 · In preparation";
+  issueTitle.textContent = issue ? `Volume ${issue.volume}, Issue ${issue.number}` :
+    requested ? "Issue" : "Volume 1, Issue 1";
+  issueMeta.textContent = issue ? monthYear.format(new Date(issue.date + "T00:00:00Z")) :
+    !requested && catalogState === "ready" ? "In preparation" : "";
   issueMeta.hidden = !issueMeta.textContent;
-  currentNote.hidden = Boolean(issue);
-  if (!issue) {
-    currentNote.textContent = catalogState === "error" ? "The article catalog could not be loaded." :
-      catalogState === "loading" ? "Loading the article catalog…" :
-      requested ? "This issue could not be found." : "The inaugural issue has no articles yet.";
-  }
+  currentNote.hidden = Boolean(issue) || (!requested && catalogState === "ready");
+  currentNote.textContent = catalogState === "error" ? "The article catalog could not be loaded." :
+    catalogState === "loading" ? "Loading the article catalog…" : "This issue could not be found.";
+  document.querySelector("#issue-articles-heading").hidden = !issue;
   currentArticles.replaceChildren(...(issue?.articles ?? []).map((article, index) =>
     articleRow(article, `issue-abstract-${index}`)));
   workingSection.hidden = requested || !workingPapers.length;
-  workingList.replaceChildren(...workingPapers.map((article, index) =>
-    articleRow(article, `working-abstract-${index}`)));
+  workingList.replaceChildren(...workingPapers.slice(0, homePaperLimit).map(article =>
+    linkedItem(article.title, paperHref(article))));
+}
+
+function paperHref(article) {
+  return article.id ? `#paper-${article.id}` : article.pdf;
+}
+
+function linkedItem(title, href) {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = href;
+  link.textContent = title;
+  item.append(link);
+  return item;
 }
 
 function renderArchive() {
+  const railLink = document.querySelector("#rail-issue-link");
+  railLink.textContent = issues.length ? issueLabel(issues[0]) :
+    catalogState === "ready" ? "Volume 1, Issue 1 · In preparation" : "Current issue";
+  const status = document.querySelector("#archive-working-status");
+  status.hidden = workingPapers.length > 0;
+  status.textContent = catalogState === "error" ? "The paper index could not be loaded." :
+    "No working papers have been released yet.";
+  const shortDate = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" });
+  document.querySelector("#archive-working").replaceChildren(...workingPapers.map(article => {
+    const entry = linkedItem(article.title, paperHref(article));
+    const time = document.createElement("time");
+    time.dateTime = article.date;
+    time.textContent = shortDate.format(new Date(article.date + "T00:00:00Z"));
+    const pdf = document.createElement("a");
+    pdf.className = "index-pdf";
+    pdf.href = article.pdf;
+    pdf.textContent = "PDF";
+    pdf.setAttribute("aria-label", `PDF for ${article.title}`);
+    entry.prepend(time);
+    entry.append(pdf);
+    return entry;
+  }));
+  document.querySelector("#archive-notes-section").hidden = !researchNotes.length;
+  document.querySelector("#archive-notes").replaceChildren(...researchNotes.map(note =>
+    linkedItem(note.title, note.url)));
   archiveNote.hidden = issues.length > 0;
   archiveNote.textContent = catalogState === "error" ? "The issue archive could not be loaded." :
     "No issues have been published yet.";
@@ -215,6 +254,8 @@ function showScreen(moveFocus = false) {
   if (id === "main" && moveFocus) return;
   const screen = id.startsWith("paper-") ? "paper" :
     ["archive", "notes", "policy", "search"].includes(id) ? id : "current";
+  document.body.classList.toggle("archive-view", screen === "archive");
+  document.querySelector(".rail-issue").hidden = screen !== "archive";
   for (const section of screens) section.hidden = section.id !== screen;
   for (const link of navLinks) {
     if (link.dataset.nav === screen && !id.startsWith("issue-")) {
@@ -257,7 +298,8 @@ try {
     .filter(issue => issue.articles.length)
     .sort((a, b) => b.volume - a.volume || b.number - a.number);
   workingPapers = (catalog.workingPapers ?? []).filter(article => validArticle(article) &&
-    Number.isFinite(Date.parse(`${article.date}T00:00:00Z`)));
+    Number.isFinite(Date.parse(`${article.date}T00:00:00Z`)))
+    .sort((a, b) => b.date.localeCompare(a.date));
   researchNotes = (catalog.notes ?? []).filter(note => /^notes\/[a-z0-9-]+\.html$/.test(note.url) &&
     Number.isFinite(Date.parse(`${note.date}T00:00:00Z`)));
   catalogState = "ready";
