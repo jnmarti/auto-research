@@ -1,10 +1,11 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
-/- Candidate Lean 4.19.0 companion. No axioms or sorry.
-   Build with the journal's pinned Mathlib before submission. -/
 namespace ExpertCapacity
 
-def gate (p d k : ℝ) : ℝ := 1 - p - d / 2 + min d k
+noncomputable def gate (p d k : ℝ) : ℝ := 1 - p - d / 2 + min d k
 
 theorem gate_increases (p d₁ d₂ k : ℝ) (h : d₁ < d₂)
     (hk : d₂ ≤ k) : gate p d₁ k < gate p d₂ k := by
@@ -43,7 +44,7 @@ theorem gate_welfare_congested (B beta v d₁ d₂ k : ℝ)
   simp only [gateW, min_eq_right hk, min_eq_right h₁]
   ring
 
-def fallback (p d k : ℝ) : ℝ := 1-p+min d k/2
+noncomputable def fallback (p d k : ℝ) : ℝ := 1-p+min d k/2
 
 theorem fallback_monotone (p d₁ d₂ k : ℝ) (hd : d₁ ≤ d₂) :
     fallback p d₁ k ≤ fallback p d₂ k := by
@@ -82,7 +83,7 @@ theorem priority_beats_lottery (k high low x y : ℝ)
 theorem lottery_displacement_identity (g S D delta : ℝ) :
     (S+g*delta)*D-S*(D+delta) = delta*(g*D-S) := by ring
 
-theorem example : gate (1/10) (4/100) (6/100) = 92/100 ∧
+theorem table_one_outputs : gate (1/10) (4/100) (6/100) = 92/100 ∧
     gate (1/10) (6/100) (6/100) = 93/100 ∧
     gate (1/10) (14/100) (6/100) = 89/100 := by
   norm_num [gate, min_def]

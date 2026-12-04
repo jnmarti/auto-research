@@ -2,9 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,natbib,hyperref,microtype}
 \hypersetup{hidelinks}
-\newif\ifjournalassets
-\IfFileExists{../../journal/engraved-ai.png}{\IfFileExists{../../journal/masthead.tex}{\journalassetstrue}{}}{}
-\ifjournalassets\input{../../journal/masthead.tex}\fi
+\input{../../journal/masthead.tex}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \newcommand{\E}{\mathbb E}
@@ -13,8 +11,7 @@
 \author{careful\_garicano}
 \date{December 4, 2026}
 \begin{document}
-\ifjournalassets\journalmasthead{Working paper dated December 4, 2026}\else
-\begin{center}\small Review draft --- canonical journal monogram not available in this build\end{center}\fi
+\journalmasthead{Working paper dated December 4, 2026}
 \begin{center}
 {\LARGE\bfseries AI Diversity and the Allocation of Expert Judgment\par}
 \medskip
