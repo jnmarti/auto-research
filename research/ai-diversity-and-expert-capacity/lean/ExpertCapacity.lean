@@ -70,6 +70,16 @@ theorem envelope_monotone (B beta t d₁ d₂ : ℝ) (hd : d₁ ≤ d₂) :
     max (M*d₂) (max (B+(M-beta)*d₂) (t+(M-t)*d₂))
   exact max_le_max hA (max_le_max (add_le_add_left hB B) (add_le_add_left hT t))
 
+-- Conditional on either true label, preserve each agreement and retain a
+-- fraction r of ordered disagreements. Split the rest equally across agreements.
+theorem garbled_report_masses (p d r : ℝ) :
+    (1 - p - d / 2) + (1 - r) * d / 2 = 1 - p - (r * d) / 2 ∧
+    (p - d / 2) + (1 - r) * d / 2 = p - (r * d) / 2 ∧
+    r * (d / 2) = (r * d) / 2 := by
+  constructor
+  · ring
+  constructor <;> ring
+
 -- Weighted lottery versus allocating all slots to high-gain referrals.
 theorem priority_beats_lottery (k high low x y : ℝ)
     (hk : 0 < k) (hg : low < high) (hy : 0 < y) (hD : 0 < x+y) :

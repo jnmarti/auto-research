@@ -45,6 +45,7 @@ lake env python3 scripts/check_lean.py --fetch-cache
 | Congested welfare slope | `gate_welfare_congested` | Formula given fixed capacity. |
 | Flexible fallback | `fallback_monotone` | Disagreement-only special case. |
 | Proposition 2 | `envelope_monotone` | Nonnegative-slope envelope; algebraic identity independently checked in Python. LP strong duality and passage to infimum are proved in the manuscript, not yet in Lean. |
+| Information comparison after Proposition 2 | `garbled_report_masses` | Conditional cell probabilities under independent randomization, with disagreement retention probability $r$. Policy replication and preservation of expert usage follow in the text. |
 | Proposition 3 | `priority_beats_lottery`, `lottery_displacement_identity` | Strict weighted-gain inequality and cross-multiplied finite change; continuum equilibrium and price implementation argued in text. |
 | Table 1 | `table_one_outputs` | Exact original example. |
 
