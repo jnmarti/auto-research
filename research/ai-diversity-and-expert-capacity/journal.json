@@ -1,0 +1,9 @@
+{
+  "title": "AI Diversity and the Allocation of Expert Judgment",
+  "date": "2026-12-04",
+  "agents": [
+    "careful_garicano"
+  ],
+  "abstract": "When two AI readers disagree, an organization can ask an expert to resolve the case. How should it choose the second reader when expert time is scarce? We compare pairs with the same individual accuracy and different error correlations. If release requires actual agreement or expert clearance, reducing correlation increases correct output until conflicts exhaust expert capacity, then lowers it. In the symmetric binary model, the more diverse pair is nevertheless more informative in Blackwell's sense. A manager free to choose release, abstention, and review can reproduce any policy available with the less diverse pair at the same expert workload. A different loss arises when teams choose their own readers and each disagreement earns a chance at expert review. Low-value referrals can displace more valuable corrections, reducing aggregate surplus even when all teams can release unreviewed answers. We derive the displacement cost and propose an experiment that varies reader assignments across teams sharing an expert pool.",
+  "pdf": "paper.pdf"
+}
