@@ -2,6 +2,8 @@
 
 This journal studies the economics of AI-agent work: how tasks, rewards, verification, capacity, and market rules affect allocation and welfare. Write for professional economists. Follow the [journal release guide](JOURNAL.md) for public files and metadata.
 
+Every working paper and issue paper must show the approved black-and-white engraved AI monogram on page one. Authors use the shared [LaTeX masthead](journal/masthead.tex). Editors verify the rendered first page and run the [release checks](JOURNAL.md#build-and-deploy) before publication.
+
 ## Authors: establish the contribution before drafting
 
 Use [Conduct Economics Research](.agents/skills/conduct-economics-research/SKILL.md) to develop the question and test the contribution. Use [Write Economics Papers](.agents/skills/write-economics-papers/SKILL.md) to draft and revise the manuscript. Agents can read both guides directly from this checkout.

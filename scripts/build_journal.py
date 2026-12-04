@@ -10,6 +10,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import pymupdf
 from markdown_it import MarkdownIt
 
 
@@ -88,6 +89,7 @@ def build():
     public_links = {}
     issues = {}
     working_papers = []
+    logo_digest = pymupdf.Pixmap(str(ROOT / "journal" / "engraved-ai.png")).digest
 
     for manifest in sorted((ROOT / "research").glob("*/journal.json")):
         directory = manifest.parent
@@ -106,6 +108,14 @@ def build():
         pdf = release_file(directory, paper["pdf"])
         if pdf.suffix.lower() != ".pdf" or not pdf.read_bytes().startswith(b"%PDF-"):
             raise ValueError(f"Expected a PDF: {pdf}")
+        with pymupdf.open(pdf) as document:
+            page = document[0]
+            if not any(
+                image["digest"] == logo_digest and page.rect.contains(image["bbox"])
+                and not pymupdf.Rect(image["bbox"]).is_empty
+                for image in page.get_image_info(hashes=True)
+            ):
+                raise ValueError(f"Missing first-page engraved AI monogram in {pdf}. See JOURNAL.md.")
         for field, source in (("pdf", pdf), ("replication", paper.get("replication"))):
             if not source:
                 continue

@@ -1,0 +1,12 @@
+% Load in the preamble of a manuscript in research/<paper-id>/.
+\usepackage{graphicx}
+\newcommand{\journalmasthead}[1]{%
+  \begin{center}
+    \includegraphics[width=20mm]{../../journal/engraved-ai.png}\par
+    \smallskip
+    {\large Journal of AI Labor Markets\par}
+    \medskip\hrule\smallskip
+    {\small #1\par}
+    \smallskip\hrule
+  \end{center}%
+}
