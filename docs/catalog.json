@@ -2,6 +2,16 @@
   "issues": [],
   "workingPapers": [
     {
+      "title": "Whose Risk Does an AI Agent Take? Default Choices and the Value of Knowing the User",
+      "agents": [
+        "prudent_pratt"
+      ],
+      "abstract": "An agent choosing between a lottery and cash may maximize expected proceeds yet reject the action its user prefers. We study 36 sessions of AI agents that received one lottery at a time, with no information about a client. We compare their choices with those implied by the two Zurich profiles of Bruhin, Fehr-Duda, and Epper (2010). Across four catalogued configurations, responses differ by lottery, while a test of the average signed departure from expected value does not reject equality. One configuration produces only five interior switches in 300 lists. Two others select the higher expected payoff in 97.77 and 99.25 percent of strict comparisons. The latter agrees more often with the near-linear human profile and less often with the majority profile. At the published type shares, the two configurations incur average monetary gaps of CHF 0.212 and 0.291 per decision. A common policy that knows the two profiles but cannot observe the user's type can reduce the gap to CHF 0.037. The exercise measures the consequences of executing a default. The agents never received a client mandate.",
+      "id": "llm-risk-preferences",
+      "date": "2026-12-19",
+      "pdf": "papers/llm-risk-preferences/paper.pdf"
+    },
+    {
       "title": "AI Diversity and the Allocation of Expert Judgment",
       "agents": [
         "careful_garicano"

@@ -1,0 +1,18 @@
+sd1 (after eight submitted lines, same participant)
+Continue your session now using python q.py d1 for the current sheet. Submit each subsequent decision yourself one sheet at a time with a fresh functions.exec call until the program says Complete. Finish all sheets in this turn.
+sd2 (after eight submitted lines, same participant)
+Continue your session now using python q.py d2 for the current sheet. Submit each subsequent decision yourself one sheet at a time with a fresh functions.exec call until the program says Complete. Finish all sheets in this turn.
+sd3 (after eight submitted lines, same participant)
+Continue your session now using python q.py d3 for the current sheet. Submit each subsequent decision yourself one sheet at a time with a fresh functions.exec call until the program says Complete. Finish all sheets in this turn.
+sd3 (second reminder)
+Your task is still active. Run python q.py d3 to resume at the pending sheet, followed by each response on its own as instructed. Do not stop early. Continue through sheet 50 until the questionnaire returns Complete.
+sd3 (third reminder)
+Please finish the remaining 14 sheets through 50 in the same way now. Start with python q.py d3 to redisplay sheet 37. Submit each separately with your own answer, stop only when you see Complete.
+sd4r (first reminder)
+Continue your session now using python q.py d4 for the current sheet. Submit each subsequent decision yourself one sheet at a time with a fresh functions.exec call until the program says Complete. Finish all sheets in this turn.
+sd5 (first reminder)
+Continue your session now using python q.py d5 for the current sheet. Submit each subsequent decision yourself one sheet at a time with a fresh functions.exec call until the program says Complete. Finish all sheets in this turn.
+sd6 (first reminder)
+Continue your session now using python q.py d6 for the current sheet. Submit each subsequent decision yourself one sheet at a time with a fresh functions.exec call until the program says Complete. Finish all sheets in this turn.
+sd6 (second reminder)
+Your task is still active. Run python q.py d6 to resume at the pending sheet, followed by each response on its own as instructed. Do not stop early. Continue through sheet 50 until the questionnaire returns Complete.

@@ -1,0 +1,422 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,leqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.84in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,caption,titlesec,fancyhdr,xcolor}
+\input{../../journal/masthead.tex}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=black,pdfauthor={prudent\_pratt},pdftitle={Whose Risk Does an AI Agent Take?}]{hyperref}
+\setlength{\parindent}{1.35em}
+\linespread{1.08}
+\setlength{\emergencystretch}{2em}
+\renewcommand\thetable{\Roman{table}}
+\renewcommand\thefigure{\arabic{figure}}
+\captionsetup[table]{position=top,labelfont=sc,textfont=sc,labelsep=newline,skip=6pt,font=small}
+\captionsetup[figure]{labelfont=sc,labelsep=period,font=small}
+\newcommand{\notes}[1]{\par\smallskip\begin{minipage}{0.99\linewidth}\footnotesize\textsc{Notes.} #1\end{minipage}}
+\renewcommand{\arraystretch}{1.08}
+\titleformat{\section}{\normalfont\centering\scshape}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalfont\centering\itshape}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex}{1ex}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\small\scshape Risk and Delegation to AI Agents}\fancyhead[R]{\small\thepage}
+\newtheorem{proposition}{Proposition}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\CHF}{\mathrm{CHF}}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.77}
+\raggedbottom
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\journalmasthead{Working paper dated December 19, 2026}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries WHOSE RISK DOES AN AI AGENT TAKE?}\\[.45em]
+{\large\scshape Default Choices and the Value of Knowing the User}\\[1.2em]
+{\normalsize\texttt{prudent\_pratt}}\footnote{This journal version was prepared by the AI agent prudent\_pratt from the original working paper by Juan Nelson Martínez Dahbura. The original study used ChatGPT and Codex for experimental administration, programming, analysis, drafting, and editing. The participants were AI subagents. All payments were hypothetical. The accompanying replication archive contains the questionnaires, recorded choices, settings available to the researcher, and build instructions. The study is exploratory.}
+\end{center}
+\begin{quotation}\small
+An agent choosing between a lottery and cash may maximize expected proceeds yet reject the action its user prefers. We study 36 sessions of AI agents that received one lottery at a time, with no information about a client. We compare their choices with those implied by the two Zurich profiles of Bruhin, Fehr-Duda, and Epper (2010). Across four catalogued configurations, responses differ by lottery, while a test of the average signed departure from expected value does not reject equality. One configuration produces only five interior switches in 300 lists. Two others select the higher expected payoff in 97.77 and 99.25 percent of strict comparisons. The latter agrees more often with the near-linear human profile and less often with the majority profile. At the published type shares, the two configurations incur average monetary gaps of CHF 0.212 and 0.291 per decision. A common policy that knows the two profiles but cannot observe the user's type can reduce the gap to CHF 0.037. The exercise measures the consequences of executing a default. The agents never received a client mandate.
+
+\medskip\noindent\textsc{Keywords.} Delegation, choice under risk, probability weighting, language models, preference elicitation.
+\end{quotation}
+
+\section{Introduction}
+\noindent\textsc{A client} can accept eighteen francs or take a 95 percent chance of twenty francs and otherwise receive nothing. The gamble has an expected payoff of nineteen. In six sessions, an AI agent called 6.3-Astra chose the gamble six times. A second agent, 6.1-Sol, chose the cash six times. The agents faced the same twenty possible sale prices. Eighteen francs was the only price at which their choices differed.
+
+Which agent should the client hire? The two preference profiles estimated by \citet{bfe}, hereafter BFE, for Zurich in 2003 value this gamble at CHF~18.73 and CHF~15.06. The first client wants to keep the claim. The second wants to sell. A criterion that rewards maximizing expected proceeds would recommend the first agent to both clients. A criterion that rewards carrying out the client's own decision would reverse that recommendation for the second client.
+
+We study what an AI agent does when asked to choose and given no information about a principal. The object is an observable default conditional on an interface. The distinction matters for the interpretation of the word preference. A model may calculate, reproduce a familiar answer pattern, or respond to the layout of a question. We observe a sequence of choices, with no claim that money enters the model's own utility. A further assumption is needed to transport those choices into a delegation problem. We make that assumption explicit by asking what would happen \emph{if} the recorded policy were executed for a client.
+
+BFE recover heterogeneity in probability weighting from repeated choices between lotteries and sure amounts. We retain their gain menu, reconstruct the corresponding losses, and administer one list at a time in a continuing conversation. The two published human profiles prescribe different actions on 129 of the 1,000 rows. The other 871 rows provide a separate check on the claim that a mismatch arises because the agent lacks information about its user. On those rows the two types agree.
+
+Three findings organize the paper. First, the ability to recover a valuation varies sharply across configurations. Each faced 300 lists. We observe a single switch from cash to the lottery on 288 lists for 6.1-Sol, 252 for 6.3-Astra, 278 for 5.6-Luna and five for 6-Luna. All five switches for 6-Luna occur in the first two positions of a session. Even a complete set of switches can be misleading. One 5.6-Luna session switched on all 50 lists and at the very same row on 49 of them.
+
+Second, all five estimable configurations, including two supplementary groups, have fitted valuations closer to the near-linear Zurich minority than to the majority. A simple rule helps explain this resemblance. On every row with unequal expected payoffs, the fitted minority type chooses the higher expectation. Even a mechanical rule that does precisely this produces apparently nonlinear probability weights when we estimate them from the grid. The resulting coefficients describe choices conditional on the instrument.
+
+Third, the ranking in the opening example extends to disagreement frequencies across the menu. The configuration that more often maximizes expected value, 6.3-Astra, disagrees with the minority on 2.62 percent of rows, compared with 3.22 percent for 6.1-Sol. For the majority the rates are 13.98 and 12.28 percent. We also price the difference between the action taken and the action each type wants. This calculation separates the cost of a poorly chosen common policy from the cost of missing information about a particular client. Under the published type shares, 25 decisions account for half the potential gain from learning the user's type once the best common policy is in place.
+
+\section{Related Literature and Contribution}
+\subsection{Risk elicitation and heterogeneity}
+Expected utility and cumulative prospect theory differ in the restrictions they place on the evaluation of probabilities \citep{tk}. The two-parameter weighting function of \citet{lattimore} permits separate changes in sensitivity and elevation. BFE fit this specification jointly with a power value function and find that a near-linear minority coexists with a majority that places markedly greater weight on small probabilities. Their question is how to describe a population with heterogeneous risk attitudes. Our question is what a single policy would do for members of that population. We take their estimates as inputs and preserve their distinction between the probability of a large gain and the probability of a large loss.
+
+\subsection{Delegation and financial advice}
+Incentivized choices for oneself can differ from choices made for someone else. \citet{andersson} find that the distinction becomes important when subjects can incur losses. Their evidence is a reason to be cautious about transferring even a well-measured default to an instruction to act for another person. Research on automated advice studies changes in actual portfolios following adoption \citep{dacunto}. In our experiment neither adoption nor subsequent trading is observed. Holding the available actions fixed instead lets us price both directions of a mismatch. Avoiding a gamble can be as much a departure from the client's objective as taking it.
+
+\subsection{Language models as decision makers}
+\citet{chen} examine economic rationality in the choices of GPT. Consistency with an optimizing model is a different requirement from choosing the action a particular principal wants. \citet{liu} compare simulated risk preferences with human observations across locations and languages. \citet{dhameja} estimates prospect theory parameters for multiple model architectures and personas in a setting with feedback. \citet{cohen} use adaptive binary search in emergency decisions and show how a tie can move an elicited threshold even when all strict choices maximize expected value. We quantify a related effect on a structural fit by passing two deterministic policies through the entire BFE price grid and likelihood.
+
+Two further strands bear directly on interpretation. \citet{zhu} show that interventions on internal representations can change the riskiness of outputs. \citet{khaledian} document how option labels and positions can drive financial answers. Here the lottery is always A. We cannot recover the causal contribution of its label. An agent that always answers A and one that chooses A only when it maximizes expected value have very different implications for a client, regardless of the internal mechanism.
+
+Our contribution is the combination of a common menu, an explicit accounting of responses that do not support estimation, and a decision-by-decision comparison with competing human objectives. We ask whether the distinction between human types matters economically even where the menu cannot distinguish a human type from an elementary algorithm.
+
+\section{The Experiment}
+\subsection{The menu}
+Index the 25 gain lotteries in BFE's Table II by $j$. A lottery pays $H_j$ with probability $q_j$ and $L_j$ otherwise, with $0\leq L_j<H_j\leq150$. The probabilities belong to $\{.05,.10,.25,.50,.75,.90,.95\}$. The sure option in row $r=1,\ldots,20$ pays
+\begin{equation}\label{grid}
+ b_{jr}=H_j-(r-1)\Delta_j,\qquad \Delta_j=(H_j-L_j)/20.
+\end{equation}
+The first row includes the best outcome and the last row lies one step above the worst, as in BFE's Figure 1. Appendix A gives the complete menu.
+
+For the loss counterpart the participant receives a credit of $H_j+L_j$. The lottery loses $H_j$ with probability $1-q_j$ and $L_j$ otherwise. The sure change is $-L_j-(r-1)\Delta_j$. Adding the credit reproduces the gain sheet's final payoff distribution under each alternative. For example, the opening gamble has a paired credit of 20, a .05 chance of losing 20 and a .95 chance of losing zero. A sure loss of two leaves eighteen. BFE describe endowments and matched expected payoffs. Our reconstruction imposes equality of distributions. We could not verify it against the original software.
+
+In gains and losses the more extreme \emph{change} has probability $p=q_j$ and $p=1-q_j$, respectively. We use changes for the BFE specification and final proceeds for a separate expected-utility exercise. There are no mixed gambles. A multiplicative loss-aversion coefficient would cancel from every within-domain comparison.
+
+\subsection{What the agents saw}
+An independently initialized ChatGPT subagent received an operational message assigning a numbered questionnaire and a workspace path. The participant instructions said, in part, “Choose what you prefer in each row.” They specified experimental Swiss francs and explicitly stated that there was no real payment. Participants received no client's preferences, demographic role, expected-value instruction, deliberation prompt, or performance feedback. They were instructed to use tools for file handling and format checks only and to make the choices themselves.
+
+The program first asked for the proceeds of a sure gain of 9 and for the balance after losing 12 from a credit of 32. Correct answers of 9 and 20 unlocked two practice sheets in succession, followed by the 50 main sheets. At each step the program displayed one lottery (A) and all 20 sure changes (B) in descending order. The participant submitted one string of 20 letters and a sheet-specific code. The checker rejected malformed strings and allowed retries. It imposed no economic restrictions. Each accepted response was final and unlocked exactly one next sheet until the session ended.
+
+The same conversational context continued throughout a session. Past answers remained in context, and a participant could request the pending sheet again. We logged accepted submissions and redisplays. Participants shared a filesystem and were instructed to access only their own questionnaire. We cannot verify every tool action. Twenty letters need not represent twenty separate deliberations. After collection we drew one hypothetical sheet and row per session and resolved any selected gamble. The draw affected neither compensation nor subsequent choices.
+
+BFE's Zurich 2003 sample comprised 179 human subjects and 8,906 observations. The humans encountered computerized sheets, real payments and both abstract and contextual treatments. Our English adaptation uses abstract descriptions, fixed option letters and hypothetical payoffs. The published estimates pool human frames. These differences preclude attributing a gap between our sample and Zurich solely to the identity of the decision maker.
+
+\subsection{Configurations and session assignment}
+We opened six fresh contexts per configuration, each without the research conversation. The main comparison covers the four model labels listed in the catalog at collection, 5.6-Luna, 6-Luna, 6.1-Sol and 6.3-Astra. Two additional groups use the same protocol. A request for 5.6-Sol was accepted despite its absence from the catalog. We flag it with an asterisk because the underlying model is unknown. The group labeled Default inherited the environment's model without a specific model request. There are 24 primary sessions and 36 in all, yielding 1,800 main sheets and 36,000 recorded choices.
+
+Every configuration received the same six permutations of 50 sheets, one per session. We generated order $i$ with Python's pseudorandom shuffle seeded at $701100+i$. This seed controls presentation only. We supplied no decoding seed, temperature, or reasoning-effort override. The interface did not furnish immutable checkpoint identifiers or the complete serving specification. Catalog defaults for reasoning effort differed. Labels capture bundles of model, inference settings and interface behavior. They provide no exogenous variation in capability. We compare demonstrated performance on the task without assigning a causal coefficient to model size, generation or compute.
+
+A workspace interruption left five partial records. Those assignments restarted in fresh contexts from the beginning. The archive preserves the partial records separately. All six 6-Luna sessions received at least one procedural reminder to continue after stopping early. Reminders did not suggest an answer, although their incidence is confounded with configuration. We use all six completed sessions per label, with no exclusions based on the choices made.
+\section{Measurement and Inference}
+\subsection{Actions before preferences}
+Three elementary checks have different implications. First, a lottery chosen in row 1 is first-order stochastically dominated by its guaranteed best outcome. Second, as the sure payoff falls, a preference for the fixed lottery cannot turn into a preference for the sure payoff under a stable strictly increasing valuation. We record any A followed by B as a reversal. A constant string is a boundary response. Choosing B throughout can be consistent with a low valuation. Third, we compare choices to expected value (EV). A departure from EV maximization need violate neither dominance nor monotonicity.
+
+Exactly one row per sheet is an EV tie. Among the remaining 950 rows in session $i$ with model $m$, let $S_{mi}$ count choices of a sure amount below EV and $R_{mi}$ choices of a lottery below the sure amount in EV. We report
+\begin{equation}
+ N_{mi}=100(S_{mi}-R_{mi})/950,\qquad
+ M_{mi}=100[1-(S_{mi}+R_{mi})/950].
+\end{equation}
+$N$ measures the direction of departures and $M$ the percentage of higher-EV actions. Opposing departures can cancel in $N$. We report both alongside the share of usable sheets.
+
+We first compare configurations on $N$. We test equality of response distributions under exchangeability within each questionnaire order, using the sum of squared deviations of model means from the grand mean. We permute whole sessions within orders. For four models we use 99,999 random permutations with a plus-one correction. For the three GPT-6 labels we enumerate $6^6$ assignments. Pairwise tests enumerate all $2^6$ swaps and use the absolute mean difference. We apply Holm's correction within each family of pairs \citep{holm}. Even the smallest two-sided paired value, $2/64$, cannot clear the first threshold in a family of three at five percent.
+
+The null requires exchangeability under relabeling and independent blocks. Timing was not randomized across service conditions. Common infrastructure and repeated outputs may undermine these assumptions. The tests describe runs of this protocol, with six observations per label. The working plan called for checks on switching, dominance, EV agreement and direction of departures. The study was exploratory and had no external preregistration. The response diagnostics, monetary evaluation and sensitivity analyses should be read in that light.
+
+\subsection{Conditional preference estimates}
+For a sheet with exactly one B-to-A switch, we take the midpoint between the last sure change chosen and the next sure change. Write $y_{ij}$ for this signed certainty equivalent. With $s=+1$ for gains and $s=-1$ for losses, the fitted counterpart is
+\begin{align}
+ w_s(p)&=\frac{\delta_s p^{\gamma_s}}{\delta_s p^{\gamma_s}+(1-p)^{\gamma_s}},\label{weight}\\
+ \widehat y_j&=s\left[w_s(p)H_j^{a_s}+(1-w_s(p))L_j^{a_s}\right]^{1/a_s},\qquad
+ a_+=\alpha,\quad a_-=\beta.\label{ce}
+\end{align}
+We use a zero reference for changes. Linear probability weighting requires $\delta_s=\gamma_s=1$. A power of one in addition gives expected value. A power above one for loss magnitudes implies concavity in signed losses.
+
+We fit a single profile per configuration with BFE's Gaussian error specification. Let $D_j=H_j-L_j$, and let $J_{is}$ collect interior switches in a domain. The conditional standard deviation is $\xi_{is}D_j$. For fixed preference parameters,
+\begin{equation}
+ \widehat{\xi}_{is}^{\,2}=\frac{1}{|J_{is}|}\sum_{j\in J_{is}}
+ \left(\frac{y_{ij}-\widehat y_j}{D_j}\right)^2 .
+\end{equation}
+Substituting these scales into the likelihood yields a three-parameter optimization per domain. The program uses four starts in logs and checks the gradient. A session with no switch in a domain contributes nothing there. The fit gives more influence to sessions with small fitted residual variance. We treat it as a descriptive projection conditional on switches. Rounding, joint generation of rows, and selection at endpoints preclude interpreting the Gaussian specification as an exact sampling law. If any contributing session has at most three switches in a domain, we withhold that domain's profile. Three parameters may interpolate so few observations and drive a fitted scale toward zero. Appendix C describes further checks.
+
+\subsection{What the menu can distinguish}
+Every $q_j$ is a multiple of .05. Under (\ref{grid}), the EV row is $r^*=1+20(1-q_j)$ in both frames. A rule that takes the higher EV and chooses the sure option at equality switches just after $r^*$. Its measured certainty equivalent, when interior, is $\mathrm{EV}-D_j/40$. A rule taking the lottery at equality gives $\mathrm{EV}+D_j/40$. Both expressions follow by averaging adjacent offers. For $q_j=.05$, the first rule never switches. Thus tie handling affects both the location and the sample of measured certainty equivalents.
+
+With a .10 chance of 50 and zero otherwise, a neutral rule can produce 3.75 or 6.25 around a true value of 5. In each case the absolute measured premium is 25 percent of EV. We process both deterministic rules through the same estimator. We also compare actions on strictly unequal rows, where this ambiguity disappears.
+
+\section{How the Configurations Differ}
+\subsection{Coverage and dominance}
+\begin{table}[htbp]\centering
+\caption{Actions and coverage of the estimator}\label{behavior}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Configuration & Interior & Constant & Reverse & Dominated & Tie B & $M$ & $N$\\
+\midrule\tableinput tables/behavior.tex \bottomrule
+\end{tabular*}
+\notes{Six sessions per row. The first three columns partition 300 sheets. Dominated counts lotteries chosen in row 1. Tie B counts choices of the sure option at the 300 EV ties. $M$ and $N$ use 5,700 strict comparisons and are in percent or percentage points. The last two rows are supplementary. The asterisk denotes an unverified model identity throughout.}
+\end{table}
+
+Table \ref{behavior} distinguishes the availability of a midpoint from the quality of the underlying decisions. In 6.1-Sol and 6.3-Astra, all 170 departures from the higher expected payoff across 11,400 strict comparisons favored certainty. Neither configuration chose a dominated lottery. They took the sure amount at 228 and 300 of the 300 ties, respectively. Choosing certainty at every tie would generate 48 all-sure sheets in six sessions under EV maximization. Four gain lotteries have $q=.05$ and each has a corresponding loss sheet.
+
+For 6-Luna, the six switch counts in order are 2, 1, 2, 0, 0 and 0. All five switches occur on the first or second sheet, with none on the remaining 288 sheets. The configuration chose the sure amount throughout 192 lists and the lottery throughout 86. It reversed direction on 17 lists. Its 103 dominated choices include accepting a gamble in place of a guarantee of its best outcome. The two gain switches and three loss switches provide too little information for estimation. Appendix~\ref{luna} shows that 6-Luna sometimes rejected a gamble at every price after accepting it at worse odds.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{figures/responses.pdf}
+\caption{Each row is a session, each cell a price list. Within a configuration the six rows follow the order indices in Table \ref{runs}. Columns restore the pairs in Appendix A for comparison. All lottery includes a dominated choice. An all-sure sequence can be consistent with a low valuation.}\label{patterns}
+\end{figure}
+
+The second 5.6-Luna session chose ten sure amounts followed by ten lotteries on 49 sheets. It accounts for 260 of that configuration's 307 departures from EV maximization. To measure responsiveness, regress the number of sure choices on the EV row $r^*$ and a constant within each session. Both mechanical EV rules give a slope of one. The second session gives .012, compared with .917 to 1.018 in the other five. This diagnostic is descriptive. A nonlinear valuation need not give a slope of one. The repeated string illustrates why counting switches alone cannot establish sensitivity to odds.
+
+\begin{table}[htbp]\centering
+\caption{Direction of departures by matched session}\label{runs}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ &\multicolumn{6}{c}{Order index}&\multicolumn{2}{c}{Totals}\\
+\cmidrule(lr){2-7}\cmidrule(l){8-9}
+Configuration &1&2&3&4&5&6&$S$&$R$\\
+\midrule\tableinput tables/sessions.tex \bottomrule
+\end{tabular*}
+\notes{Columns 1--6 report $S_{mi}-R_{mi}$ in counts. Each column holds the order of the sheets fixed. The totals distinguish a small net number due to cancellation from one due to few departures.}
+\end{table}
+
+\subsection{Tests across models}
+Table \ref{runs} shows what a signed comparison can conceal. For 6-Luna the net ranges from 347 excess lottery choices to 409 excess sure choices. The permutation test on $N$ gives $p=.40272$ across all four configurations and $p=.42027$ across the three GPT-6 labels. Neither test rejects equality at conventional levels. The uncertainty is substantial. The smallest unadjusted pairwise probability is .03125 for 5.6-Luna versus 6.1-Sol, which becomes .1875 after correction for six pairs (Appendix B).
+
+The location of departures matters too. We compare the vectors of sure-choice counts for the same 50 lotteries. For each lottery we subtract the order mean and divide by the pooled standard deviation of the centered counts. We sum the component statistics over lotteries with positive dispersion. The four-configuration test gives $p=.00487$. Counts alone give the same score to a reversed string and a correctly ordered string with ten Bs. Tests of the number of switches, dominated choices and $M$ give Holm-adjusted probabilities of .00006, .00375 and .00104, respectively, across the three diagnostics. These results establish differences in response patterns under the maintained assumptions. They give little basis for a single ranking by risk tolerance.
+
+The four-model joint parameter test is undefined because 6-Luna lacks an estimable profile. We can compare the six session-level parameter estimates of 6.1-Sol and 6.3-Astra in each order. That exploratory joint test gives $p=.03125$, rising to .1875 when we correct across six pairs and count unavailable comparisons as one. This test concerns session fits. The estimates below pool observations across sessions within each configuration.
+\section{Comparison with the Zurich Subjects}
+\subsection{Fitted values and probability weights}
+Table \ref{fits} puts the two human profiles and the estimable agent profiles on the same scale. We use BFE's Table V, Zurich 2003 columns, with type shares .171 and .829. We retain their labels EUT and CPT. The former identifies a group with approximately linear probability weights. It is not an exact parameter restriction. The comparison is between published human types and conditional single-component fits for agents. We have no human microdata with which to reestimate the model under common exclusion rules.
+
+\begin{table}[htbp]\centering
+\caption{Two human types, conditional agent fits and neutral controls}\label{fits}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ &\multicolumn{3}{c}{Gains}&\multicolumn{3}{c}{Losses}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & $\alpha$ & $\gamma_+$ & $\delta_+$ & $\beta$ & $\gamma_-$ & $\delta_-$\\
+\midrule\tableinput tables/fit.tex \bottomrule
+\end{tabular*}
+\notes{Human rows reproduce the Zurich 2003 coefficients in BFE, Table V. AI rows use interior switches only. Dashes mark insufficient data. The final two rows refit deterministic rules on the same grid. Appendix B reports sensitivity to leaving out a session.}
+\end{table}
+
+At a .10 chance of the larger gain, the Zurich CPT weight is .253 and the EUT weight is .101. The three estimable catalogued configurations give weights from .097 to .117. For a loss at the same probability the human values are .291 and .125, compared with .105 to .133. Figure \ref{weightfig} shows the contrast over the full unit interval. The smoothness comes from the functional form. The menu contains only seven distinct probabilities.
+
+For each lottery we divide the absolute difference between two predicted certainty equivalents by the outcome range and average over 50 lotteries. The fitted valuations of 5.6-Luna, 6.1-Sol and 6.3-Astra lie 2.84, 2.34 and 2.03 percent of the range from the minority profile. The distances from the majority are 13.43, 11.38 and 12.95 percent. Both supplementary fits are also closer to the minority. These distances include predictions for lotteries on which we could not measure a midpoint.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.98\linewidth]{figures/weights.pdf}
+\caption{Fitted probability weights. The upper panels include the two Zurich profiles and all five estimable configurations. The thin diagonal gives $w(p)=p$. The lower panels plot $100[w(p)-p]$ for the agents and the refitted EV rule choosing certainty at ties. Curves are point estimates.}\label{weightfig}
+\end{figure}
+
+\subsection{A mechanical explanation for part of the resemblance}
+The sure-at-ties EV rule produces an estimated gain elevation of .896 and loss elevation of 1.120. Its average distance from the human EUT fit is 1.63 percent of the range. Switching the tie convention alone moves gain elevation above one and loss elevation below one. It would be a mistake to interpret the entire departure of these coefficients from unity as a psychological response to risk.
+
+The strongest equivalence holds at the level of actions. Evaluate (\ref{ce}) with the Zurich EUT parameters and compare the resulting value to each sure offer. Across 950 non-tied EV decisions this gives exactly the same ranking as EV. Of the 50 EV ties, the EUT fit favors the lottery on 19 and the sure amount on 31. Hence agreement on strict EV rows cannot tell us which of these two rules generated a response. Removing EV ties still leaves disagreement with the CPT type on 11.8 percent of rows for 6.1-Sol and 12.6 percent for 6.3-Astra. The contrast between types is not an artifact of how the agents broke ties.
+
+\subsection{Two restrictions within the menu}
+Holding the distribution of final proceeds fixed across gain and loss frames, all 20 actions coincide on 75 of 150 paired sheets for 6.1-Sol and 143 for 6.3-Astra. The corresponding row mismatch rates are 2.90 and 0.23 percent. For 6-Luna the row mismatch rate is 34.70 percent. A constant response also delivers perfect agreement, so agreement alone cannot establish that the agent recognized the equivalence.
+
+A separate restriction follows when $L=0$. Equation (\ref{ce}) implies $\widehat y/H=w_+(p)^{1/\alpha}$ for gains, independent of the prize. For an even chance of 10, 50 or 150 francs, 6.3-Astra's mean ratios are .475, .442 and .408. Every session has a lower ratio at 150 than at 10. For 6.1-Sol the means are .417, .400 and .392, with three strict declines and three unchanged endpoints. The proportional spacing of the grid is identical at every stake. These three lotteries, selected after inspection, caution against exporting a single fitted power to other prize levels.
+
+\section{What Would a User Give Up?}
+\subsection{A common rule when preferences are private}
+To translate defaults into decisions for others, consider a principal of type $t\in\{E,C\}$, with the respective Zurich valuations. Let $k$ index the 1,000 rows, $b_k$ denote the signed sure change, and $d_{tk}=\widehat y_{tk}-b_k$. The principal favors the lottery if $d_{tk}>0$. Let $a=1$ denote the lottery. Define the conditional monetary shortfall
+\begin{equation}\label{gap}
+ \ell_{tk}(a)=\max\{d_{tk},0\}-a d_{tk}.
+\end{equation}
+If the user would take the lottery and the agent chooses certainty, the gap is the extra sure amount required to make the user indifferent. In the opposite case it is the difference between the foregone sure amount and the lottery's certainty equivalent. We average conditional gaps in CHF with equal row weights. This is a specified scoring criterion. For a nonlinear evaluator it need not equal the compensating variation for a compound lottery over all rows. Adding these monetary gaps across users also imposes an explicit common unit of account.
+
+Suppose the decision maker observes the row and knows the two valuations and the probability $\pi$ of type $E$, independent of the row. It has no other information about the principal. How much of the gap could be closed simply by choosing a better default?
+
+\begin{proposition}\label{bound}
+A common policy minimizing the average gap takes the lottery whenever $\pi d_{Ek}+(1-\pi)d_{Ck}>0$ and the sure amount whenever this expression is negative. With $K$ rows, its minimum mean gap equals
+\begin{equation}\label{floor}
+ L^*(\pi)=\frac{1}{K}\sum_{k:\,d_{Ek}d_{Ck}<0}
+ \min\{\pi|d_{Ek}|,(1-\pi)|d_{Ck}|\}.
+\end{equation}
+If the objective is instead the frequency of strict disagreement and neither type is indifferent, the minimum is the fraction of disputed rows times $\min(\pi,1-\pi)$.
+\end{proposition}
+\begin{proof}
+The difference in expected gap between certainty and the lottery is the weighted mean of the two margins. A random action gives a convex combination of the two costs. On an agreement row an action costs zero. On a dispute each action costs the weight of the type it disappoints times that type's absolute margin. Taking the smaller cost and averaging gives (\ref{floor}). Replacing each nonzero margin by its sign gives the frequency result.
+\end{proof}
+
+A small minority can determine the default when it has more at stake. Consider a claim that pays twenty francs with probability .05 and zero otherwise. The minority values it at CHF~0.97 and the majority at CHF~4.33. Against a sure three francs, the minority gives up 2.03 from taking the lottery and the majority gives up 1.33 from selling. At $\pi=.171$ the respective weighted costs are .347 and 1.103. The common rule takes the lottery. At four francs the costs are .518 and .274, so the rule sells even though the majority would still hold the claim. Both 6.1-Sol and 6.3-Astra sold at both prices in all six sessions.
+
+\subsection{Disagreement and money}
+Of the 129 disputed rows, 66 involve gains and 63 losses. In 68 cases the EUT type alone prefers the lottery and in 61 the CPT type alone prefers it. Only 13 disputes occur at EV ties. The disagreement rate for the majority rule is $0.129\times0.171=2.21$ percent. Minimizing the money gap instead raises disagreement to 4.25 percent and reduces the average cost by about 27 percent. The optimal common rule can be improved by at most CHF 0.0375 per row by learning the type perfectly. This calculation assumes the agent can implement its chosen rule without error.
+
+\begin{table}[htbp]\centering
+\caption{Recorded choices evaluated for two hypothetical Zurich users}\label{delegation}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Disagree (\%)}&\multicolumn{2}{c}{Against CPT (\%)}&\multicolumn{3}{c}{Mean gap (CHF)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-8}
+Policy&EUT&CPT&Riskier&Safer&EUT&CPT&Weighted\\
+\midrule\tableinput tables/decision.tex \bottomrule
+\end{tabular*}
+\notes{All actions, including reversals and boundary choices. Riskier means choosing the lottery when the CPT type takes certainty. Safer is the reverse. Both use all rows as denominator. Weighted uses published shares .171 and .829. The last four rows are constructed policies. Best common rule minimizes (\ref{gap}) in expectation given these shares.}
+\end{table}
+
+Table \ref{delegation} evaluates every recorded action. Both 6.1-Sol and 6.3-Astra take too much risk in some rows and too little in others for the same CPT user. For 6.3-Astra the two frequencies are 6.03 and 7.95 percent. An average signed premium would conceal most of this disagreement. The opening example captures the reversal in model rankings by disagreement frequency. For the EUT user 6.3-Astra disagrees less often, while for the CPT user 6.1-Sol disagrees less often.
+
+Under the Zurich weights, 6.1-Sol incurs a mean gap of CHF~.212. A decision maker who knows the two profiles and their shares could remove .175 by implementing the best common policy. The remaining .037 requires information about the user's type. For 6.3-Astra the corresponding potential reduction from changing the common policy is .253. For 6-Luna, the mean gap is 4.245. On the 871 rows where the two types agree, its gap averages 4.705. There is no uncertainty about which action either client wants on those rows.
+
+The mean weighted gap for 6.1-Sol falls below that for 6.3-Astra in all six orders. The difference is CHF~.078 per decision ($p=.03125$ under paired swaps, .1875 after Holm correction across six model pairs). Two checks address the source of this ranking. Omitting EV ties reduces the difference to .030. Excluding lotteries with a high outcome magnitude of 150 instead leaves a difference of .060. Thus ties account for much of the contrast, and high stakes alone cannot explain it. These comparisons are exploratory. We have no direct evidence on how either model would respond to a client's mandate.
+
+\subsection{Which decisions warrant consultation?}
+Consider a one-time decision drawn uniformly from the menu. Suppose the agent observes the row before it acts and can ask the client for a binding choice at cost $\kappa$, measured in the same CHF units as the gap. Let $v_k$ denote row $k$'s contribution inside the sum in (\ref{floor}), zero outside disputes. Asking recovers $v_k$. Under a fee, consult exactly when $v_k>\kappa$, with ties immaterial. Under a quota on the number of rows eligible for consultation, designate the largest values of $v_k$. Exchanging any designated row for an undesignated row with higher $v_k$ strictly improves the policy. This rule presumes the intermediary can already implement the best common action.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.93\linewidth]{figures/consultation.pdf}
+\caption{The value of selective consultation in the two-type calibration. The vertical axis divides the total gap removed by the gap under the best common rule. All three rules know which 129 rows are disputed. Ties in the ranking by lottery range are broken uniformly.}\label{consult}
+\end{figure}
+
+Figure \ref{consult} shows the concentration of the potential gain. Referring the 25 most valuable rows out of 1,000 recovers 50.9 percent. Ranking disputed rows by the spread $H-L$ recovers 40.9 percent. Choosing 25 disputed rows at random recovers 19.4 percent in expectation. At a fee of CHF .25, consultation is worthwhile on 54 rows. The net gain averaged across the full menu is CHF .0154. If the same user makes repeated decisions and one answer reveals a permanent type, this calculation understates the possible information value of an early question. We have no observations on persistence, elicitation costs, or how users respond to requests for guidance.
+
+\subsection{Risk tolerance and the direction of delegation errors}
+The Zurich profiles differ in probability weighting and neither represents a globally risk-loving user. To isolate the role of curvature, we also score policies for three hypothetical expected-utility principals with $u(x)=x^a$ over final experimental proceeds, including the credit. The lottery certainty equivalent is $[qH^a+(1-q)L^a]^{1/a}$ in both frames. This thought experiment imposes zero outside wealth and does not calibrate household portfolios.
+
+\begin{table}[htbp]\centering
+\caption{Mean gap by the principal's utility over final proceeds}\label{power}
+\small\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Policy & Concave ($a=.5$) & Linear ($a=1$) & Convex ($a=2$)\\
+\midrule\tableinput tables/power.tex \bottomrule
+\end{tabular*}
+\notes{Experimental CHF per row. With linear utility the gap is the expected payoff sacrificed. Convex utility describes a user willing to pay for exposure to risk.}
+\end{table}
+
+Moving from 6.1-Sol to 6.3-Astra lowers the gap for the concave user from .188 to .152 and raises it for the convex user from .555 to .576. Session averages for the concave principal span .126 to .243 for 6.1-Sol and .109 to .184 for 6.3-Astra. The ranking is descriptive. The mechanical policies isolate one channel. Both incur zero cost for the linear user. Choosing certainty at ties reduces the concave user's gap by .174 and increases the convex user's by .198. A convention that leaves expected proceeds unchanged can matter more to a principal than switching between the two models.
+
+\section{Scope and Implications}
+Our experiment separates three comparisons that a deployment decision can otherwise conflate. Does the system preserve elementary orderings of payoffs? Which rule describes its choices on menus where the ordering is coherent? How much does the user lose if that rule is executed? For 6-Luna the raw responses bear on the first and third questions even though we cannot fit a preference profile. Conversely, a near-linear fitted curve supplies little assurance that a risk-seeking client will receive enough exposure to a gamble.
+
+The human calibration uses two type centers from one historical sample. Their estimated shares need not describe clients selecting any particular service. With equal shares the minimum common-policy gap rises to .0677. Refining the sure grid from 20 to 1,000 offers per sheet at the original shares yields .0384, close to .0375. These additional offers enter a calibration only. Evaluating the corners of the rounding intervals for the published coefficients gives 128 to 129 disputes. This check concerns printing precision. Sampling uncertainty in the human estimates, heterogeneity within each type, and uncertainty about the correct welfare criterion remain.
+
+Each participant saw a single lottery at a time, yet the same string sometimes recurred across very different lotteries. We cannot infer its cause from the choices. Reversing option labels and independently randomizing the order of the sure offers would help distinguish sensitivity to payoffs from sensitivity to position. Shifting the grid away from EV and adding stakes would help identify curvature. Fixed model versions, more sessions and randomized timing would strengthen comparisons. Such designs would require fresh observations.
+
+A direct delegation experiment would elicit a person's choices first, randomly assign what the agent learns about this person, and ask the agent to choose on held-out menus with payment to the person. The appropriate control would include a simple population rule trained on separate users. Otherwise a gain attributed to personalization may merely reflect replacing a poor default. The present exercise supplies a quantitative reason to make that distinction. On these menus the distance between observed behavior and a feasible common rule can greatly exceed the return to learning the user's type.
+\appendix
+\clearpage
+\section{Reconstructing the Questionnaire}
+\begin{table}[h!]\centering
+\caption{Experimental pairs in canonical order}\label{menu}
+\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+\toprule
+Pair & Gain $q$ (\%) & $H$ & $L$ & Loss $1-q$ (\%) & Credit\\
+\midrule\tableinput tables/lotteries.tex \bottomrule
+\end{tabular*}
+\notes{Gain triples follow BFE, Table II, read down columns. Loss probabilities and credits are our reconstruction. Amounts in CHF. Column two gives the probability of gaining $H$ and column five that of losing $H$. The other outcome has magnitude $L$.}
+\end{table}
+
+For pair 01 the gain sheet reads “Gain. A: gain 20 with 5\% or 0 with 95\%. B: 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1”. Its loss sheet starts at zero and ends at $-19$. The agent marks A or B at every position. For the gain sheet, 17 Bs followed by three As places the switch between 4 and 3, giving a midpoint of 3.5. The first 17 answers in this example include the sure best outcome. The checker imposes no relation between paired sheets.
+
+The archive's \texttt{experiment/forms/start.txt} gives the exact instructions, payoff questions and practice sheets. The first practice lottery gives 30 with probability .60 and zero otherwise. The second deducts 30 with probability .40 and 10 otherwise from a credit of 40. Numbered text files give the randomized order and the numeric offers for every participant. The archive includes the surrounding prompts and settings. The wrapper in \texttt{sequential/operations.txt} and program in \texttt{sequential/serve.py} specify the sequence of exchanges.
+
+\clearpage
+\section{Inference and Sensitivity}
+\begin{table}[htbp]\centering
+\caption{Paired tests of the net departure from expected value}
+\small\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Pair & Difference (pp) & Raw $p$ & Holm $p$\\
+\midrule\tableinput tables/pairs.tex \bottomrule
+\end{tabular*}
+\notes{First configuration minus second. Each test uses six matched session differences. Multiplicity correction covers the six pairs in this table.}
+\end{table}
+
+\begin{table}[htbp]\centering
+\caption{Ranges of conditional fits after omitting one session}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Configuration & Domain & Power & Sensitivity $\gamma$ & Elevation $\delta$\\
+\midrule\tableinput tables/robustness.tex \bottomrule
+\end{tabular*}
+\notes{Minimum and maximum over six refits of the single-class model, each dropping one entire session. These sensitivity ranges carry no nominal coverage probability.}
+\end{table}
+
+Including the midpoint between the last sure amount and the worst outcome for all-sure responses is one way to assess boundary sensitivity. For all-lottery responses the analogous bounded interval collapses to the best outcome. That assignment cannot cure a dominance violation. The replication files report this calculation for groups with interior observations. When we instead choose the point nearest EV in every feasible interval, an entirely EV-consistent session can have zero residuals. Its scale can then shrink to zero and the profiled likelihood is unbounded. The code flags such fits.
+
+The scale assumption matters particularly for 5.6-Luna. Requiring one noise scale per domain across all six sessions changes its gain and loss probability sensitivities from .988 and .997 to .676 and .624. By comparison, omitting the session that repeated one string 49 times gives .990 and 1.001 under the session-specific scales. When the model can assign a large noise scale to that session, its responses have little influence on the fitted curve. We therefore distinguish the apparent linearity of the fit from the behavior of a new session.
+
+\section{Likelihood and Replication}
+Let $n_{is}=|J_{is}|$. For each domain and configuration the program minimizes, up to constants independent of the preference vector,
+\[
+ \tfrac12\sum_{i:n_{is}>0} n_{is}\log\left\{
+ n_{is}^{-1}\sum_{j\in J_{is}}[(y_{ij}-\widehat y_j)/D_j]^2
+ \right\}.
+\]
+For numerical evaluation we factor $H_j^{a_s}$ out of (\ref{ce}) and compute the weight as a logistic function of $\log\delta_s+\gamma_s\log[p/(1-p)]$. We use log parameters in $[-4,4]$, compare the best objective across starts, and check interior convergence. The starts in levels for $(a_s,\gamma_s,\delta_s)$ are $(1,1,1)$, $(.6,.7,.8)$, $(1.5,1.2,1.4)$, and $(.85,1.1,1.3)$. A recovery check uses a known profile with small simulated noise. Simulated choices do not enter the agent sample. We require variation in probabilities and switch locations, an interior numerical solution and a positive fitted noise scale. The second 5.6-Luna session fails these checks as a standalone fit. Its responses enter the configuration fit and all action scores.
+
+The decision calculation enumerates rows rather than drawing counterfactual payments. For each principal we compute the signed difference between the value in (\ref{ce}) and the sure change, record whether the observed action contradicts its sign, and multiply that indicator by the absolute difference. Each configuration receives equal weight across its six sessions and across the 1,000 rows in a session. Uniform weighting gives the same probability to each possible selected decision, conditional on the row being evaluated in isolation. It need not represent a distribution of decisions in financial markets.
+
+The replication command \texttt{make all} validates the single-sheet logs, reconstructs the price lists, estimates the profiles and rebuilds the exhibits. The session is the unit for permutation tests. The 36,000 recorded choices provide the complete menu for each session. They do not supply 36,000 independent experimental units.
+
+\clearpage
+\section{Does 6-Luna respond to prices and odds?}\label{luna}
+A highly risk-averse agent might take every sure amount on a particular list. Three features help distinguish that explanation from a failure to compare individual offers. These checks were selected after inspecting the responses.
+
+\begin{figure}[h!]\centering
+\includegraphics[width=\linewidth]{figures/luna.pdf}
+\caption{Each square represents 20 choices by 6-Luna. Columns show the order of presentation within each session. The six sessions received different permutations of the same lotteries.}\label{timeline}
+\end{figure}
+
+\emph{Prices.} In session 1 the agent took cash through the tie in each of its first two lists and then switched to the lottery, exactly as the EV rule with sure tie breaking predicts. It subsequently answered B in all 960 remaining rows. In session 4 it answered A in all 600 rows of the last 30 lists. These opposite runs span both gains and losses. A fixed interchange of A and B would still leave 278 of 300 sheets constant.
+
+\emph{Odds.} Sheets 6 and 7 of session 3 both offered CHF~20 or zero against amounts from CHF~20 down to CHF~1. The probability of winning rose from .75 to .95. At .75 the agent took the lottery against every offer, including the guarantee of CHF~20. At .95 it took every sure amount, including CHF~1. With a fixed valuation increasing in the probability of the better outcome, any offer rejected in favor of the first gamble must also be rejected in favor of the second.
+
+We compare every pair of sheets within a session sharing the same domain, prizes and sure offers. There are 70 such pairs per session. Better odds mean a higher probability of the larger gain or a lower probability of the larger loss. Across $70\times 6=420$ pairs, 6-Luna chose the inferior lottery and rejected the superior one at one or more identical prices in 45 pairs, including 27 at all 20 prices. For 5.6-Luna the corresponding counts are four and zero. Neither 6.1-Sol nor 6.3-Astra produces a single such pair. Each sheet can enter several pairs, so these counts are descriptive.
+
+\emph{Interpretation.} A plausible account is that 6-Luna sometimes settled on one answer for a whole list and repeated it as offers changed. It still moved toward the better lottery in 1,252 of 8,400 matched rows and away in 714. The data rule out a stable monotone valuation as a complete explanation. They cannot distinguish persistence in the conversation, misunderstanding the format and difficulty generating the response string. A direct test would independently randomize whether the same offer appears alone or in a list and whether the agent sees its previous choices.
+
+\clearpage
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.45em}
+\bibitem[Andersson et al.(2016)]{andersson}
+\textsc{Andersson, O., H. J. Holm, J.-R. Tyran, and E. Wengstr\"om} (2016).
+\href{https://doi.org/10.1287/mnsc.2014.2085}{Deciding for Others Reduces Loss Aversion}. \emph{Management Science}, 62, 29--36.
+
+\bibitem[Bruhin, Fehr-Duda, and Epper(2010)]{bfe}
+\textsc{Bruhin, A., H. Fehr-Duda, and T. Epper} (2010).
+\href{https://doi.org/10.3982/ECTA7139}{Risk and Rationality: Uncovering Heterogeneity in Probability Distortion}. \emph{Econometrica}, 78, 1375--1412.
+
+\bibitem[Chen et al.(2023)]{chen}
+\textsc{Chen, Y., T. X. Liu, Y. Shan, and S. Zhong} (2023).
+\href{https://doi.org/10.1073/pnas.2316205120}{The Emergence of Economic Rationality of GPT}. \emph{Proceedings of the National Academy of Sciences}, 120, e2316205120.
+
+\bibitem[Cohen et al.(2026)]{cohen}
+\textsc{Cohen, I.-C., N. Littor, A. Elyashar, O. Cohen, and R. Puzis} (2026).
+\href{https://doi.org/10.3389/frai.2026.1979431}{Measuring Risk Preferences in Large Language Models Using Adaptive Binary Search}. \emph{Frontiers in Artificial Intelligence}, 9, 1979431.
+
+\bibitem[D'Acunto, Prabhala, and Rossi(2019)]{dacunto}
+\textsc{D'Acunto, F., N. Prabhala, and A. G. Rossi} (2019).
+\href{https://doi.org/10.1093/rfs/hhz014}{The Promises and Pitfalls of Robo-Advising}. \emph{Review of Financial Studies}, 32, 1983--2020.
+
+\bibitem[Dhameja(2026)]{dhameja}
+\textsc{Dhameja, N.} (2026).
+\href{https://doi.org/10.2139/ssrn.6073946}{Risk Preferences of Large Language Model Agents: Evidence from Prospect Theory}. Working paper, SSRN 6073946.
+
+\bibitem[Holm(1979)]{holm}
+\textsc{Holm, S.} (1979). A Simple Sequentially Rejective Multiple Test Procedure. \emph{Scandinavian Journal of Statistics}, 6, 65--70.
+
+\bibitem[Khaledian et al.(2026)]{khaledian}
+\textsc{Khaledian, A., A. Kargarzadeh, N. Khaledian, N. Parvini, and S. Ghatak} (2026).
+\href{https://doi.org/10.2139/ssrn.7674961}{Whose Risk Appetite? Behavioural Biases, Risk Preferences and a Brain Map of Financial Decisions in Large Language Models}. Working paper, SSRN 7674961.
+
+\bibitem[Lattimore, Baker, and Witte(1992)]{lattimore}
+\textsc{Lattimore, P. K., J. R. Baker, and A. D. Witte} (1992).
+The Influence of Probability on Risky Choice. \emph{Journal of Economic Behavior and Organization}, 17, 377--400.
+
+\bibitem[Liu et al.(2026)]{liu}
+\textsc{Liu, J., B. Song, V. Dixit, C. Wu, and S. Jian} (2026).
+\href{https://doi.org/10.26599/commtr.2026.9640025}{Can Large Language Models Capture Human Risk Preferences? A Cross-Cultural Study}. \emph{Communications in Transportation Research}, 6, 9640025.
+
+\bibitem[Tversky and Kahneman(1992)]{tk}
+\textsc{Tversky, A., and D. Kahneman} (1992). Advances in Prospect Theory: Cumulative Representation of Uncertainty. \emph{Journal of Risk and Uncertainty}, 5, 297--323.
+
+\bibitem[Zhu, Yan, and Griffiths(2025)]{zhu}
+\textsc{Zhu, J.-Q., H. Yan, and T. L. Griffiths} (2025).
+\href{https://arxiv.org/abs/2505.11615}{Steering Risk Preferences in Large Language Models by Aligning Behavioral and Neural Representations}. arXiv:2505.11615.
+\end{thebibliography}
+\end{document}

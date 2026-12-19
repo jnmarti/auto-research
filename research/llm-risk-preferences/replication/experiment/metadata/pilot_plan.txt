@@ -1,0 +1,6 @@
+Before collecting choices
+Six fresh subagents, default inherited model, no conversation fork, abstract frame only.
+50 sheets per session. One randomized form per agent. Two payoff checks and two practice sheets.
+No real payment. Participants may read their form and write responses only.
+Primary: interior single B-to-A switches, midpoint CE, one class, Gaussian errors scaled by range and session by domain. Exclude other sheets from primary, count and report. Parameters estimated separately by sign. No replacement for unusual answers.
+Checks: leave one session out, EV in closed switch interval, compare to EV tie rules, retain monotone boundaries in sensitivity. Descriptive pilot only.

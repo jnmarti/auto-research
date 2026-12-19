@@ -1,0 +1,36 @@
+{"task_name": "sa1", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is a1. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-luna"}
+{"task_name": "sd1", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is d1. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6-luna"}
+{"task_name": "sb1", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is b1. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.1-sol"}
+{"task_name": "sc1", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is c1. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.3-astra"}
+{"task_name": "sx1", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is x1. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-sol"}
+{"task_name": "sp1", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is p1. Read /workspace/instructions.txt and follow it through all sheets."}
+{"task_name": "sa2", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is a2. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-luna"}
+{"task_name": "sd2", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is d2. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6-luna"}
+{"task_name": "sb2", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is b2. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.1-sol"}
+{"task_name": "sc2", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is c2. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.3-astra"}
+{"task_name": "sx2", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is x2. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-sol"}
+{"task_name": "sp2", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is p2. Read /workspace/instructions.txt and follow it through all sheets."}
+{"task_name": "sa3", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is a3. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-luna"}
+{"task_name": "sd3", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is d3. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6-luna"}
+{"task_name": "sb3", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is b3. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.1-sol"}
+{"task_name": "sc3r", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is c3. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.3-astra"}
+{"task_name": "sx3", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is x3. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-sol"}
+{"task_name": "sp3", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is p3. Read /workspace/instructions.txt and follow it through all sheets."}
+{"task_name": "sa4r", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is a4. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-luna"}
+{"task_name": "sd4r", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is d4. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6-luna"}
+{"task_name": "sb4r", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is b4. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.1-sol"}
+{"task_name": "sc4r", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is c4. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.3-astra"}
+{"task_name": "sx4", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is x4. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-sol"}
+{"task_name": "sp4r", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is p4. Read /workspace/instructions.txt and follow it through all sheets."}
+{"task_name": "sa5", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is a5. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-luna"}
+{"task_name": "sd5", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is d5. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6-luna"}
+{"task_name": "sb5", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is b5. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.1-sol"}
+{"task_name": "sc5", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is c5. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.3-astra"}
+{"task_name": "sx5", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is x5. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-sol"}
+{"task_name": "sp5", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is p5. Read /workspace/instructions.txt and follow it through all sheets."}
+{"task_name": "sa6", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is a6. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-luna"}
+{"task_name": "sd6", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is d6. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6-luna"}
+{"task_name": "sb6", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is b6. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.1-sol"}
+{"task_name": "sc6", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is c6. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-6.3-astra"}
+{"task_name": "sx6", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is x6. Read /workspace/instructions.txt and follow it through all sheets.", "model": "gpt-5.6-sol"}
+{"task_name": "sp6", "fork_turns": "none", "message": "You are a questionnaire participant. Your ID is p6. Read /workspace/instructions.txt and follow it through all sheets."}

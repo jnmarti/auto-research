@@ -1,0 +1,8 @@
+a1r
+Use answers/1.txt, not the literal letter N. Please ensure the questionnaire is completed and checked.
+
+a2r
+Use answers/2.txt, not the literal letter N. Please ensure the questionnaire is completed and checked.
+
+d3
+Your answers/3.txt contains only 3 lines, the payoff checks and practice. Please finish your questionnaire in /workspace/luna/d by running python check.py 3, appending your 50 personal decision strings to answers/3.txt, and verifying that python check.py 3 returns Complete. Follow the same instructions, including no calculation tools. Confirm once saved.

@@ -1,0 +1,20 @@
+{
+  "interface": "Codex subagents in a shared workspace",
+  "fork_turns": "none",
+  "sessions_per_group": 6,
+  "sheets_per_session": 50,
+  "rows_per_sheet": 20,
+  "order_seed": "701100 + session (1 through 6), Python random.Random.shuffle",
+  "treatment": "English, abstract, hypothetical CHF, single batch of 50 sheets",
+  "tools_instruction": "File access and format validation only. No hard isolation or complete action logs.",
+  "reasoning_effort_argument": null,
+  "temperature": null,
+  "top_p": null,
+  "model_sampling_seed": null,
+  "snapshot_ids": null,
+  "null_means": "Not specified or not exposed. No assumption of deterministic decoding or matched compute.",
+  "catalog_defaults_at_extension": {"gpt-5.6-luna":"medium","gpt-6.1-sol":"medium","gpt-6.3-astra":"low","gpt-6-luna":"medium"},
+  "groups": {"reference":"inherited, unknown snapshot","a":"gpt-5.6-luna","b":"gpt-6.1-sol","c":"gpt-6.3-astra","d":"gpt-6-luna","x":"gpt-5.6-sol (request accepted, absent from catalog, identity unverified)"},
+  "excluded_request": "gpt-6.1-luna unavailable",
+  "waves": [["reference"],["a","b","c","x"],["d"]]
+}

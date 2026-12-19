@@ -1,0 +1,34 @@
+{
+  "session_interface": "Codex subagents, fresh context per participant, same context across sheets",
+  "wrapper": "operations.txt",
+  "entry_point": "python q.py KEY, where q.py links to sequential/serve.py",
+  "numbered_orders": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "model_selection": "tasks.jsonl",
+  "reference": "p requests inherited default, precise snapshot unverified",
+  "x": "5.6-Sol request accepted but absent from model catalog, backend unknown",
+  "model_override_settings": "no seed, temperature, reasoning effort, or other generation controls supplied",
+  "payoffs": "hypothetical CHF",
+  "agent_access": "file access limited by instruction, no hard isolation",
+  "trials": "two checks then two practice sheets then 50 main sheets one at a time",
+  "correction": "format or numerical check failures do not advance, no preference feedback",
+  "catalog_defaults_at_check": {
+    "gpt-5.6-luna": "medium",
+    "gpt-6-luna": "medium",
+    "gpt-6.1-sol": "medium",
+    "gpt-6.3-astra": "low"
+  },
+  "archived_partial_attempts": [
+    "a4",
+    "b4",
+    "c3",
+    "d4",
+    "p4"
+  ]
+}

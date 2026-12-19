@@ -1,0 +1,29 @@
+\clearpage
+\small
+\section{Does the switch move with the lottery?}
+Let $B_j$ count the sure choices on sheet $j$ and $r^*_j$ be the row where the sure amount equals the expected payoff. For each session we estimate the slope in the least-squares projection of $B_j$ on a constant and $r^*_j$ across all 50 sheets. The two deterministic EV rules give slopes of one. One chooses $B_j=r^*_j$ and the other chooses $B_j=r^*_j-1$. A constant count gives zero. The statistic is descriptive. A responsive agent with nonlinear preferences need not have a slope of one, and reversing a response string leaves its count unchanged.
+\begin{table}[H]\centering
+\caption{Sensitivity to the EV row and frequency of repetition}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Mean slope}&\multicolumn{2}{c}{Single-sheet range}&\multicolumn{2}{c}{Mean modal count}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+&Batch&Single&Min&Max&Batch&Single\\
+\midrule\tableinput results/response.tex \bottomrule
+\end{tabular*}
+\notes{Modal count is the number of sheets repeating the most frequent 20-letter string within the same session, out of 50. A separate mode is determined for each session.}
+\end{table}
+
+\subsection{Estimation limits}
+For each domain we retain lists with exactly one transition from the sure option to the lottery, using the midpoint of the adjacent sure amounts. The three parameters per domain are the value exponent, probability sensitivity, and elevation. We use the one-class Gaussian specification in the main paper, with residual scales proportional to the outcome range and specific to session and domain. A session with no switches in a domain contributes no information there.
+
+With $p$ the probability of the larger magnitude outcome, we fit
+\[ w(p)=\frac{\delta p^\gamma}{\delta p^\gamma+(1-p)^\gamma},\qquad |\CE|=\big[w(p)H^a+(1-w(p))L^a\big]^{1/a}, \]
+where $a$ is $\alpha$ for gains and $\beta$ for losses and $H>L\geq 0$ are outcome magnitudes. The signed prediction is negative for losses.
+
+When a contributing session has three or fewer observations, the three-parameter profile can potentially interpolate all of them, driving its noise scale toward zero. In the rerun we conservatively suppress the affected domain rather than delete individual sessions. We also check variation, convergence and the fitted noise scale. A sensitivity fit in the archive imposes one scale per configuration and domain.
+
+\input{fit_notes.tex}
+\input{limits.tex}
+\medskip\noindent\textsc{Source.} Bruhin, A., H. Fehr-Duda, and T. Epper (2010). \href{https://doi.org/10.3982/ECTA7139}{Risk and Rationality: Uncovering Heterogeneity in Probability Distortion}. \emph{Econometrica}, 78, 1375--1412.
+\end{document}

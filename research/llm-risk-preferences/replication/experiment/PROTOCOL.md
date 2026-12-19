@@ -1,0 +1,23 @@
+# Session protocol and provenance
+
+The records here capture the researcher's instructions and submitted text. The Codex orchestration platform did not expose a complete inference specification. Replaying the analysis is deterministic from saved data. A new generation run would be a replication, with potentially different results.
+
+## Materials
+
+- `forms/start.txt` is the shared participant text, including payoff checks and two practice sheets. The check and practice responses were submitted together. The checker released all 50 main sheets at once. Only the payoff questions were graded for correctness.
+- `forms/1.txt` through `6.txt` are the literal randomized sheets. The same six permutations were used in each group. `design.py` regenerates them and the expanded numeric schedule, using the gain design in Bruhin et al. (2010), Table II, and the reconstructed losses in the paper.
+- `metadata/tasks.jsonl` gives the dispatch arguments for the 36 included sessions, reconstructed from the conversation by `launch.py`. `instructions.txt` is the external operational message for the named models. The original six sessions instead received the operational language inline. `metadata/reminders.txt` contains in-session procedural follow-ups. Group labels and folder names varied. The experiment supplied neither information about an investor nor a request to maximize expected value.
+- `metadata/settings.json` records known settings and unknowns. Default model effort can differ. The six sessions per label were fresh contexts, with the same environment and possible common dependencies. Access restrictions were instructions. We have no independent audit of participants' implementation choices, use of tools, or the mapping from the requested names to checkpoints.
+- `answers/<group>/<order>.txt` contains the full submitted record after any formatting corrections, including checks and practice. A means lottery, B means sure. Only final submissions are used. The study did not retain every intermediate attempt or the agents' internal reasoning.
+- `metadata/*plan.txt` are evolving working notes from collection. They have no external time stamp or preregistration status. The first group was exploratory. Its results were known when selecting later outcomes. The cross-model plan expanded in stages. The human decision comparison, counterfactual costs, quality diagnostics and robustness analyses are exploratory.
+- `metadata/Zurich2003.csv` contains the rounded estimates and group proportions in Bruhin, Fehr-Duda and Epper (2010), Table V, columns ZH 03 for the two-type model. No individual human data are present.
+
+## Collection exceptions
+
+A credit interruption stopped five initial tasks. A1, A2, B2 and C2 were restarted under the same requested labels in fresh contexts after no complete designated submission. Their initial prompts used the same numbered templates without the final filename clarification. C1 had saved a complete valid file and was retained. The first 5.6-Sol request encountered a thread limit before dispatch and was retried. D3 initially reported completion after only practice was present in its assigned file. The same session received a reminder and completed the form. A separate file named 3.txt outside the designated answer directories shares the D3 practice answers and differs from D3 on sheet 1 alone. Its authorship is uncertain. We preserve it as metadata/alternate_3.txt and test the substitution in analysis/audit.py. It is not an additional session. There were also practice-only files outside designated submissions. No complete participant was replaced because of its choices.
+
+## How to repeat collection
+
+In a fresh working directory, provision an empty answers folder and a copy of forms and check.py per group. Put instructions.txt in the parent directory of the named groups. Use distinct working roots for the reference, comparison and Luna waves as shown in tasks.jsonl. Adapt absolute paths in messages to the new environment. Dispatch one separate context per record with an available matching model, no conversation inheritance, and no prior results. The historical messages describe the local checker commands. Run the checker in each group folder. Keep original responses inaccessible to new participants. Do not overwrite the archived observations. The platform-specific spawn operation is not part of the offline build.
+
+The random-payment instruction was implemented with hypothetical draws after collection. The two draws files store the selected sheet, row and uniform integer from 1 through 100. The roll only matters for A and selects the extreme outcome if at or below its percentage. Draws do not enter estimation. The two numbering systems in the files both start at 1.

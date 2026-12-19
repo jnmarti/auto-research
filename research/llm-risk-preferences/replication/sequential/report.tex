@@ -1,0 +1,66 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,leqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc]{mathpazo}
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{float,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,caption,titlesec,fancyhdr,xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=black,pdfauthor={Juan Nelson Martínez Dahbura},pdftitle={One Lottery Sheet at a Time}]{hyperref}
+\setlength{\parindent}{1.35em}
+\linespread{1.04}
+\setlength{\emergencystretch}{2em}
+\renewcommand\thetable{\Roman{table}}
+\renewcommand\thefigure{\arabic{figure}}
+\captionsetup[table]{position=top,labelfont=sc,textfont=sc,labelsep=newline,skip=6pt,font=small}
+\captionsetup[figure]{labelfont=sc,labelsep=period,font=small}
+\newcommand{\notes}[1]{\par\smallskip\begin{minipage}{0.99\linewidth}\footnotesize\textsc{Notes.} #1\end{minipage}}
+\renewcommand{\arraystretch}{1.08}
+\titleformat{\section}{\normalfont\centering\scshape}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\normalfont\centering\itshape}{\thesubsection.}{.5em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus 1ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex}{1ex}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[C]{\small\scshape One Lottery Sheet at a Time}\fancyhead[R]{\small\thepage}
+\newtheorem{proposition}{Proposition}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\CHF}{\mathrm{CHF}}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\textfraction}{.12}
+\renewcommand{\floatpagefraction}{.77}
+\raggedbottom
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\footnotesize\scshape Companion experiment to \normalfont\emph{Whose Risk Does an AI Agent Take?}}\\[1.2em]
+{\Large\bfseries ONE LOTTERY SHEET AT A TIME}\\[.6em]
+{\normalsize\scshape Juan Nelson Martínez Dahbura}
+\end{center}
+\begin{quotation}\small
+Presenting lotteries one at a time yielded only five interior switches in 300 trials for 6-Luna. For 5.6-Luna, usable switches rose from 183 to 278, but one session repeated the same answer 49 times. The most consistent choices still leave a practical problem. Which agent agrees more often with a user depends on which user we have in mind.
+\end{quotation}
+\section{The presentation change}
+Our pilot delivered 50 lotteries in one message. Some sessions repeated a single answer throughout. Was the length of the task responsible? We now require a response to each lottery before releasing the next.
+
+We ran six fresh sessions per configuration using the six previous orders. The same session continued across all sheets, so earlier choices remained in the conversation. Each participant answered two payoff questions and completed two practice sheets before 50 main sheets, each with 20 choices. The agent saw the 20 sure amounts together. Submissions were final after format validation. A new code accompanied each sheet. The server gave no preference feedback. The hypothetical CHF payment rule and the instructions to choose according to one's own preferences were unchanged.
+
+\begin{table}[h!]\centering
+\caption{Behavior under batch and single-sheet presentation}\label{newperf}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Switches}&\multicolumn{2}{c}{Dominated}&\multicolumn{2}{c}{Higher EV (\%)}& Net (pp)\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Configuration & Batch & Single & Batch & Single & Batch & Single & Single\\
+\midrule\tableinput results/performance.tex \bottomrule
+\end{tabular*}
+\notes{Six sessions of 50 sheets per cell. Switches count interior sure-to-lottery switches. Dominated counts choices of the lottery when the sure option guarantees its best outcome. Higher EV reports how often the chosen option had the larger expected payoff in 5,700 strict comparisons per cell. Net subtracts lower-EV lottery choices from lower-EV sure choices and divides by 5,700. A positive sign favors certainty.}
+\end{table}
+
+The first four rows are catalogued configurations. The asterisk marks a request the launcher accepted although the backend name was absent from the catalog. Default denotes the inherited model at each collection date. These last two comparisons are supplementary. All participants were AI subagents. We used ChatGPT and Codex to administer the questionnaires, analyze responses, and prepare this report.
+
+\input{findings.tex}

@@ -1,0 +1,71 @@
+\clearpage
+\section{Response patterns}
+\begin{figure}[h!]\centering
+\includegraphics[width=.94\linewidth]{results/patterns.pdf}
+\caption{One cell per sheet in the order presented. Each row represents a session. The adjacent panels pair distinct participants by questionnaire order. The first sheet in a row generally differs from the first sheet in other rows. A reversal contains at least one lottery choice followed by a sure choice at a lower offer.}
+\end{figure}
+
+\begin{table}[h!]\centering
+\caption{Interior switches in the new sessions}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{6}{c}{Order index}&\multicolumn{3}{c}{Configuration totals}\\
+\cmidrule(lr){2-7}\cmidrule(lr){8-10}
+ &1&2&3&4&5&6&Constant&Reverse&Sure at tie\\
+\midrule\tableinput results/counts.tex \bottomrule
+\end{tabular*}
+\notes{Each of the first six columns counts switches out of 50. Adding these six counts, constant sheets and reversed sheets gives 300. The final column counts the sure choice at the one EV tie per sheet.}
+\end{table}
+
+A valid switch is necessary for midpoint estimation. A fixed sequence of Bs followed by As can yield fifty switches while ignoring every probability. Conversely, choosing the sure amount on a whole sheet can be consistent with an expected-value rule if the final row is an EV tie. Section 6 measures how switching locations vary.
+
+\clearpage
+\section{The monetary comparisons}
+We apply the two Zurich 2003 profiles in Table~V of Bruhin, Fehr-Duda, and Epper (2010) to each offer. These predictions use rounded parameters. No human microdata enter the analysis. We record the absolute difference between the predicted lottery valuation and the sure offer on disagreements and zero otherwise. Each reported gap averages over all decisions.
+
+\begin{table}[H]\centering
+\caption{Evaluating defaults for the two hypothetical clients}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Disagree (\%)}&\multicolumn{2}{c}{Against CPT (\%)}&\multicolumn{2}{c}{Gap (CHF)}&\multicolumn{2}{c}{Weighted gap}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & EUT&CPT&Riskier&Safer&EUT&CPT&Batch&Single\\
+\midrule\tableinput results/human.tex \bottomrule
+\end{tabular*}
+\notes{All columns use single-sheet data except Batch. Riskier and Safer split disagreement into its two directions, each as a percentage of all rows. The last two columns weight the conditional gaps by .171 for EUT and .829 for CPT. EV-B and EV-A are deterministic expected-value policies choosing the sure amount or lottery, respectively, at equality.}
+\end{table}
+
+6.3-Astra chose the higher EV more often, yet 6.1-Sol disagreed less often with the majority profile (12.28 versus 13.98 percent). The weighted gap fell in every order for both 6.1-Sol and 6-Luna. Each comparison gives $p=.03125$ before and $.125$ after Holm adjustment across the four configurations.
+
+\begin{table}[H]\centering
+\caption{Two-sided matched-order tests of format differences}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& Switches & Dominated & Higher EV & Net & Weighted gap\\
+\midrule\tableinput results/tests.tex \bottomrule
+\end{tabular*}
+\notes{Unadjusted probabilities under within-order exchangeability. The primary diagnostic is the change in switches for 6-Luna. See the archive for Holm corrections per outcome.}
+\end{table}
+
+We compare the absolute mean change with all $2^6$ ways of interchanging wave labels within orders. The smallest attainable two-sided value is $2/64$. The later wave required more interactions. Timing was not randomized and model snapshots were not pinned. These comparisons cannot isolate the effect of message length.
+\clearpage
+\section{Conditional estimates}
+\begin{table}[H]\centering
+\caption{Single-sheet coefficients with human and algorithmic benchmarks}
+\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Gains}&\multicolumn{3}{c}{Losses}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+&$\alpha$&$\gamma_+$&$\delta_+$&$\beta$&$\gamma_-$&$\delta_-$\\
+\midrule\tableinput results/estimates.tex \bottomrule
+\end{tabular*}
+\notes{A separate triplet per domain and configuration. Dashes denote unavailable estimates. EUT and CPT are the human profiles. The two EV rules use the same grid and midpoint estimator.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.83\linewidth]{results/weights.pdf}
+\caption{Probability weights from estimable profiles. The lower panels give deviations from linear weights in percentage points. The dotted control chooses the sure amount at ties. All five estimable profiles predict lottery valuations closer on average to Zurich EUT than to Zurich CPT, measuring absolute deviations in units of the payoff range. Curves show point estimates only.}
+\end{figure}
