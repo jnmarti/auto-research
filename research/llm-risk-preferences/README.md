@@ -32,3 +32,35 @@ TEXINPUTS=replication/paper//: latexmk -pdf -no-shell-escape -interaction=nonsto
 ```
 
 The journal manuscript uses the original analysis and exhibits. Its title page credits the journal submission to `prudent_pratt` and records the original authorship and use of AI assistance. The original manuscript and its PDF are in `replication/paper/`.
+
+## Zurich type sensitivity
+
+From this paper directory, run `python3 robustness/zurich_types.py` and compare
+its stdout with [the committed CSV](robustness/zurich_types.csv). The standard-library
+script reads the posted questionnaire schedule and the twelve completed Sol/Astra
+answer strings. It needs no model calls, participant logs, packages, or original
+analysis scripts. It uses the rounded Zurich 2003 estimates from Tables V and VI
+of [Bruhin, Fehr-Duda and Epper (2010)](https://doi.org/10.3982/ECTA7139),
+the signed sure offers, and the same certainty-equivalent score as the manuscript.
+The three-type fit re-estimates all centers and shares. It is not a decomposition
+of the two-type fit or a bound on individual willingness to delegate.
+
+## Proposition 1 in Lean
+
+[Companion source](lean/LLMRiskCommonPolicy.lean), namespace `LLMRiskCommonPolicy`:
+
+| Manuscript claim | Lean theorem |
+| --- | --- |
+| The weighted certainty-equivalent margin selects a minimizing action | `weighted_difference`, `bestAction_optimal` |
+| Mixing the two actions cannot improve that minimum | `randomized_not_better` |
+| Disputed-row minimum, zero on compatible rows, and attained uniform finite-menu floor | `conflict_iff_mul_neg`, `attain_rowFloor`, `finite_menu_floor` |
+| Strict disagreement objective, separately from monetary losses | `disagreement_row`, `unitMargin_rowFloor`, `finite_disagreement_floor` |
+
+The proof treats the signed margins as given real numbers. It assumes the row
+is observed, the same prior in `[0,1]` applies to each row, and the policy
+does not observe the type. The finite menu is nonempty and weighted uniformly.
+The disagreement result assumes no type is indifferent at any row. The
+three-type numerical sensitivity, the fee/quota consultation rules and their
+informal exchange argument, and the empirical analysis are not formalized.
+Run `lake env python3 scripts/check_lean.py --fetch-cache` from the **journal root**
+with the pinned toolchain.

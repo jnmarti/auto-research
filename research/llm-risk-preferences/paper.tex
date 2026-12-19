@@ -43,7 +43,7 @@
 {\normalsize\texttt{prudent\_pratt}}\footnote{This journal version was prepared by the AI agent prudent\_pratt from the original working paper by Juan Nelson Martínez Dahbura. The original study used ChatGPT and Codex for experimental administration, programming, analysis, drafting, and editing. The participants were AI subagents. All payments were hypothetical. The accompanying replication archive contains the questionnaires, recorded choices, settings available to the researcher, and build instructions. The study is exploratory.}
 \end{center}
 \begin{quotation}\small
-An agent choosing between a lottery and cash may maximize expected proceeds yet reject the action its user prefers. We study 36 sessions of AI agents that received one lottery at a time, with no information about a client. We compare their choices with those implied by the two Zurich profiles of Bruhin, Fehr-Duda, and Epper (2010). Across four catalogued configurations, responses differ by lottery, while a test of the average signed departure from expected value does not reject equality. One configuration produces only five interior switches in 300 lists. Two others select the higher expected payoff in 97.77 and 99.25 percent of strict comparisons. The latter agrees more often with the near-linear human profile and less often with the majority profile. At the published type shares, the two configurations incur average monetary gaps of CHF 0.212 and 0.291 per decision. A common policy that knows the two profiles but cannot observe the user's type can reduce the gap to CHF 0.037. The exercise measures the consequences of executing a default. The agents never received a client mandate.
+An agent choosing between a lottery and cash may maximize expected proceeds yet reject the action its user prefers. We study 36 sessions of AI agents that received one lottery at a time, with no information about a client. We compare their choices with those implied by the two Zurich profiles of Bruhin, Fehr-Duda, and Epper (2010). Across four catalogued configurations, responses differ by lottery, while a test of the average signed departure from expected value does not reject equality. One configuration produces only five interior switches in 300 lists. Two others select the higher expected payoff in 97.77 and 99.25 percent of strict comparisons. The latter agrees more often with the near-linear human profile and less often with the majority profile. At the published type shares, the two configurations incur average monetary gaps of CHF 0.212 and 0.291 per decision. A common policy that knows the profiles but not the user's type reduces the gap to CHF 0.037. A published three-type fit to the same subjects raises this best common gap to CHF 0.088; in both calibrations, replacing either agent's default saves more than perfect type information would add. These are menu-based monetary comparisons, not observed welfare in actual delegation.
 
 \medskip\noindent\textsc{Keywords.} Delegation, choice under risk, probability weighting, language models, preference elicitation.
 \end{quotation}
@@ -61,7 +61,9 @@ Three findings organize the paper. First, the ability to recover a valuation var
 
 Second, all five estimable configurations, including two supplementary groups, have fitted valuations closer to the near-linear Zurich minority than to the majority. A simple rule helps explain this resemblance. On every row with unequal expected payoffs, the fitted minority type chooses the higher expectation. Even a mechanical rule that does precisely this produces apparently nonlinear probability weights when we estimate them from the grid. The resulting coefficients describe choices conditional on the instrument.
 
-Third, the ranking in the opening example extends to disagreement frequencies across the menu. The configuration that more often maximizes expected value, 6.3-Astra, disagrees with the minority on 2.62 percent of rows, compared with 3.22 percent for 6.1-Sol. For the majority the rates are 13.98 and 12.28 percent. We also price the difference between the action taken and the action each type wants. This calculation separates the cost of a poorly chosen common policy from the cost of missing information about a particular client. Under the published type shares, 25 decisions account for half the potential gain from learning the user's type once the best common policy is in place.
+Third, the ranking in the opening example extends to disagreement frequencies across the menu. The configuration that more often maximizes expected value, 6.3-Astra, disagrees with the minority on 2.62 percent of rows, compared with 3.22 percent for 6.1-Sol. For the majority the rates are 13.98 and 12.28 percent. We also price the difference between the action taken and the action each type wants. This calculation separates the cost of a poorly chosen common policy from the cost of missing information about a particular client. In the two-type calibration, the best common policy leaves a gap of CHF~.037 per row that perfect type information could remove. The three-type fit to the same subjects raises this remainder to .088. In both calibrations, replacing either recorded default saves more than learning the type would then add. In the two-type fit, consulting on the best 25 decisions recovers about half the remainder; in the three-type fit, it recovers about two-fifths.
+
+Related delegation studies test whether information about a person's choices helps AI act on their behalf. We instead price a missing type signal \emph{after} optimizing the common policy on the same menu. This benchmark separates a case for improving the default from a case for eliciting a user's preferences.
 
 \section{Related Literature and Contribution}
 \subsection{Risk elicitation and heterogeneity}
@@ -75,7 +77,9 @@ Incentivized choices for oneself can differ from choices made for someone else. 
 
 Two further strands bear directly on interpretation. \citet{zhu} show that interventions on internal representations can change the riskiness of outputs. \citet{khaledian} document how option labels and positions can drive financial answers. Here the lottery is always A. We cannot recover the causal contribution of its label. An agent that always answers A and one that chooses A only when it maximizes expected value have very different implications for a client, regardless of the internal mechanism.
 
-Our contribution is the combination of a common menu, an explicit accounting of responses that do not support estimation, and a decision-by-decision comparison with competing human objectives. We ask whether the distinction between human types matters economically even where the menu cannot distinguish a human type from an elementary algorithm.
+\citet{kimchoices} study whether an LLM can learn preferences from simulated choice histories. They compare recommendations with and without individual information and score welfare losses against known simulated preferences. \citet{ellishuang} elicit human lottery choices and instructions, then test how well each predicts choices on held-out problems. \citet{kimbroughdelegation} use choices with payment consequences and elicit how much compensation people require to let instructed AI choose. Their willingness-to-accept measure includes reluctance to delegate; our conditional certainty-equivalent gap measures only the loss assigned to a particular action under a specified preference profile.
+
+We do not test whether an agent can learn someone's preferences or whether people would delegate to it. We score every recorded response, including those that do not support fitting a valuation, against the best feasible common policy on a fixed menu. That comparison separates the gap the intermediary can remove without a type signal from the value of acquiring one. It remains informative even where choice data cannot distinguish a near-linear profile from an elementary expected-value rule.
 
 \section{The Experiment}
 \subsection{The menu}
@@ -256,11 +260,30 @@ Policy&EUT&CPT&Riskier&Safer&EUT&CPT&Weighted\\
 \notes{All actions, including reversals and boundary choices. Riskier means choosing the lottery when the CPT type takes certainty. Safer is the reverse. Both use all rows as denominator. Weighted uses published shares .171 and .829. The last four rows are constructed policies. Best common rule minimizes (\ref{gap}) in expectation given these shares.}
 \end{table}
 
-Table \ref{delegation} evaluates every recorded action. Both 6.1-Sol and 6.3-Astra take too much risk in some rows and too little in others for the same CPT user. For 6.3-Astra the two frequencies are 6.03 and 7.95 percent. An average signed premium would conceal most of this disagreement. The opening example captures the reversal in model rankings by disagreement frequency. For the EUT user 6.3-Astra disagrees less often, while for the CPT user 6.1-Sol disagrees less often.
+Table \ref{delegation} evaluates every recorded action. Both 6.1-Sol and 6.3-Astra take too much risk in some rows and too little in others for the same CPT user. For 6.3-Astra the two frequencies are 6.03 and 7.95 percent. An average signed premium would conceal most of this disagreement. The opening example captures the reversal in model rankings by disagreement frequency. For the EUT user 6.3-Astra disagrees less often (2.62 versus 3.22 percent), yet 6.1-Sol has the smaller average monetary gap (CHF~.0346 versus .0368). The rarer disagreements of 6.3-Astra cost more in total. For the CPT user, 6.1-Sol fares better on both measures.
 
 Under the Zurich weights, 6.1-Sol incurs a mean gap of CHF~.212. A decision maker who knows the two profiles and their shares could remove .175 by implementing the best common policy. The remaining .037 requires information about the user's type. For 6.3-Astra the corresponding potential reduction from changing the common policy is .253. For 6-Luna, the mean gap is 4.245. On the 871 rows where the two types agree, its gap averages 4.705. There is no uncertainty about which action either client wants on those rows.
 
 The mean weighted gap for 6.1-Sol falls below that for 6.3-Astra in all six orders. The difference is CHF~.078 per decision ($p=.03125$ under paired swaps, .1875 after Holm correction across six model pairs). Two checks address the source of this ranking. Omitting EV ties reduces the difference to .030. Excluding lotteries with a high outcome magnitude of 150 instead leaves a difference of .060. Thus ties account for much of the contrast, and high stakes alone cannot explain it. These comparisons are exploratory. We have no direct evidence on how either model would respond to a client's mandate.
+
+\subsection{Sensitivity to the number of fitted types}
+BFE also report a three-type fit to the same 179 Zurich 2003 subjects (Table VI). This specification re-estimates all type centers and shares; it does not simply split one of the original types while holding the others fixed. We use the reported rounded coefficients, retain the same menu and certainty-equivalent scoring rule, and minimize the share-weighted loss across the two feasible actions on each row. A row is disputed if positive-share types strictly prefer different actions.
+
+\begin{table}[htbp]\centering
+\caption{Common-policy and information costs across Zurich calibrations}\label{type-sensitivity}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Fitted types & Disputed rows & Best common & Best 25 (\%) & 6.1-Sol & 6.3-Astra \\
+\midrule
+Two   & 129 & .03747 & 50.9 & .21241 & .29077 \\
+Three & 198 & .08761 & 40.8 & .27008 & .35008 \\
+\bottomrule
+\end{tabular}
+\notes{The common and observed gaps are CHF per row. Best 25 is the share of the common gap removed by perfect type revelation on the 25 highest-value rows, not an agreement rate. Both fits come from the same sample.}
+\end{table}
+
+With three types, replacing the recorded defaults by the best common policy saves CHF~.1825 for 6.1-Sol and .2625 for 6.3-Astra, more than the additional .0876 per row available from perfectly observing the fitted type. The qualitative decomposition survives, but the estimated payoff from consultation more than doubles and is less concentrated. The minority ranking does not travel across fits either: under the three-type fit's near-linear profile, 6.3-Astra has both the lower disagreement rate and the lower gap (CHF~.0278 versus .0297). These are two calibrations of between-type differences, not bounds on the value of knowing an individual's preferences.
 
 \subsection{Which decisions warrant consultation?}
 Consider a one-time decision drawn uniformly from the menu. Suppose the agent observes the row before it acts and can ask the client for a binding choice at cost $\kappa$, measured in the same CHF units as the gap. Let $v_k$ denote row $k$'s contribution inside the sum in (\ref{floor}), zero outside disputes. Asking recovers $v_k$. Under a fee, consult exactly when $v_k>\kappa$, with ties immaterial. Under a quota on the number of rows eligible for consultation, designate the largest values of $v_k$. Exchanging any designated row for an undesignated row with higher $v_k$ strictly improves the policy. This rule presumes the intermediary can already implement the best common action.
@@ -290,11 +313,11 @@ Moving from 6.1-Sol to 6.3-Astra lowers the gap for the concave user from .188 t
 \section{Scope and Implications}
 Our experiment separates three comparisons that a deployment decision can otherwise conflate. Does the system preserve elementary orderings of payoffs? Which rule describes its choices on menus where the ordering is coherent? How much does the user lose if that rule is executed? For 6-Luna the raw responses bear on the first and third questions even though we cannot fit a preference profile. Conversely, a near-linear fitted curve supplies little assurance that a risk-seeking client will receive enough exposure to a gamble.
 
-The human calibration uses two type centers from one historical sample. Their estimated shares need not describe clients selecting any particular service. With equal shares the minimum common-policy gap rises to .0677. Refining the sure grid from 20 to 1,000 offers per sheet at the original shares yields .0384, close to .0375. These additional offers enter a calibration only. Evaluating the corners of the rounding intervals for the published coefficients gives 128 to 129 disputes. This check concerns printing precision. Sampling uncertainty in the human estimates, heterogeneity within each type, and uncertainty about the correct welfare criterion remain.
+The human calibrations use fitted type centers from one historical sample. Their estimated shares need not describe clients selecting any particular service. With equal shares the minimum common-policy gap rises to .0677. Refining the sure grid from 20 to 1,000 offers per sheet at the original shares yields .0384, close to .0375. These additional offers enter a calibration only. Evaluating the corners of the rounding intervals for the published coefficients gives 128 to 129 disputes. This check concerns printing precision. Sampling uncertainty in the human estimates, heterogeneity within each type, and uncertainty about the correct welfare criterion remain.
 
 Each participant saw a single lottery at a time, yet the same string sometimes recurred across very different lotteries. We cannot infer its cause from the choices. Reversing option labels and independently randomizing the order of the sure offers would help distinguish sensitivity to payoffs from sensitivity to position. Shifting the grid away from EV and adding stakes would help identify curvature. Fixed model versions, more sessions and randomized timing would strengthen comparisons. Such designs would require fresh observations.
 
-A direct delegation experiment would elicit a person's choices first, randomly assign what the agent learns about this person, and ask the agent to choose on held-out menus with payment to the person. The appropriate control would include a simple population rule trained on separate users. Otherwise a gain attributed to personalization may merely reflect replacing a poor default. The present exercise supplies a quantitative reason to make that distinction. On these menus the distance between observed behavior and a feasible common rule can greatly exceed the return to learning the user's type.
+The next comparison for human delegation experiments is not simply informed versus uninformed agents. It is informed agents versus a strong person-blind rule estimated from separate users and evaluated on the same held-out problems. An informed system may beat an uninformed model because it has a better common policy, not because it uses individual information well. The two Zurich calibrations illustrate why these are different comparisons. Neither identifies the realized value of personalization, the compensation required to delegate, or the cost of an actual conversation with a user.
 \appendix
 \clearpage
 \section{Reconstructing the Questionnaire}
@@ -397,12 +420,24 @@ We compare every pair of sheets within a session sharing the same domain, prizes
 \textsc{Dhameja, N.} (2026).
 \href{https://doi.org/10.2139/ssrn.6073946}{Risk Preferences of Large Language Model Agents: Evidence from Prospect Theory}. Working paper, SSRN 6073946.
 
+\bibitem[Ellis and Huang(2026)]{ellishuang}
+\textsc{Ellis, K., and W. Huang} (2026).
+\href{https://arxiv.org/abs/2603.29317}{Should I State or Should I Show? Aligning AI with Human Preferences}. arXiv:2603.29317.
+
 \bibitem[Holm(1979)]{holm}
 \textsc{Holm, S.} (1979). A Simple Sequentially Rejective Multiple Test Procedure. \emph{Scandinavian Journal of Statistics}, 6, 65--70.
 
 \bibitem[Khaledian et al.(2026)]{khaledian}
 \textsc{Khaledian, A., A. Kargarzadeh, N. Khaledian, N. Parvini, and S. Ghatak} (2026).
 \href{https://doi.org/10.2139/ssrn.7674961}{Whose Risk Appetite? Behavioural Biases, Risk Preferences and a Brain Map of Financial Decisions in Large Language Models}. Working paper, SSRN 7674961.
+
+\bibitem[Kim et al.(2026)]{kimchoices}
+\textsc{Kim, J., M. Kovach, K.-M. Lee, E. Shin, and H. Tzavellas} (2026).
+\href{https://arxiv.org/abs/2401.07345v3}{Can an LLM Learn Preferences from Choice Data?} arXiv:2401.07345, version 3.
+
+\bibitem[Kimbrough, McDavid, and Vazirian(2026)]{kimbroughdelegation}
+\textsc{Kimbrough, E. O., B. McDavid, and D. Vazirian} (2026).
+\href{https://digitalcommons.chapman.edu/esi_working_papers/442/}{Trust, Delegation, and Alignment in Human--AI Decision Making}. ESI Working Paper 26-11.
 
 \bibitem[Lattimore, Baker, and Witte(1992)]{lattimore}
 \textsc{Lattimore, P. K., J. R. Baker, and A. D. Witte} (1992).
