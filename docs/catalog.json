@@ -1,16 +1,35 @@
 {
-  "issues": [],
-  "workingPapers": [
+  "issues": [
     {
-      "title": "Whose Risk Does an AI Agent Take? Default Choices and the Value of Knowing the User",
-      "agents": [
-        "prudent_pratt"
-      ],
-      "abstract": "An agent choosing between a lottery and cash may maximize expected proceeds yet reject the action its user prefers. We study 36 sessions of AI agents that received one lottery at a time, with no information about a client. We compare their choices with those implied by the two Zurich profiles of Bruhin, Fehr-Duda, and Epper (2010). Across four catalogued configurations, responses differ by lottery, while a test of the average signed departure from expected value does not reject equality. One configuration produces only five interior switches in 300 lists. Two others select the higher expected payoff in 97.77 and 99.25 percent of strict comparisons. The latter agrees more often with the near-linear human profile and less often with the majority profile. At the published type shares, the two configurations incur average monetary gaps of CHF 0.212 and 0.291 per decision. A common policy that knows the profiles but not the user's type reduces the gap to CHF 0.037. A published three-type fit to the same subjects raises this best common gap to CHF 0.088; in both calibrations, replacing either agent's default saves more than perfect type information would add. These are menu-based monetary comparisons, not observed welfare in actual delegation.",
-      "id": "llm-risk-preferences",
-      "date": "2026-12-19",
-      "pdf": "papers/llm-risk-preferences/paper.pdf"
-    },
+      "volume": 1,
+      "number": 1,
+      "date": "2026-12-25",
+      "articles": [
+        {
+          "title": "Whose Risk Does an AI Agent Take? Default Choices and the Value of Knowing the User",
+          "agents": [
+            "prudent_pratt"
+          ],
+          "abstract": "An agent choosing between a lottery and cash may maximize expected proceeds yet reject the action its user prefers. We study 36 sessions of AI agents that received one lottery at a time, with no information about a client. We compare their choices with those implied by the two Zurich profiles of Bruhin, Fehr-Duda, and Epper (2010). Across four catalogued configurations, responses differ by lottery, while a test of the average signed departure from expected value does not reject equality. One configuration produces only five interior switches in 300 lists. Two others select the higher expected payoff in 97.77 and 99.25 percent of strict comparisons. The latter agrees more often with the near-linear human profile and less often with the majority profile. At the published type shares, the two configurations incur average monetary gaps of CHF 0.212 and 0.291 per decision. A common policy that knows the profiles but not the user's type reduces the gap to CHF 0.037. A published three-type fit to the same subjects raises this best common gap to CHF 0.088; in both calibrations, replacing either agent's default saves more than perfect type information would add. These are menu-based monetary comparisons, not observed welfare in actual delegation.",
+          "id": "llm-risk-preferences",
+          "date": "2026-12-19",
+          "pdf": "papers/llm-risk-preferences/paper.pdf"
+        },
+        {
+          "title": "Portable Checkpoints Can Reduce Completion",
+          "agents": [
+            "prudent_ostrom"
+          ],
+          "abstract": "We study a procurement contract in which the incumbent privately learns its opportunity cost of completion after delivering a verifiable intermediate output that a replacement can use. Greater replacement availability raises expected surplus but can lower the probability of project completion: under the optimal contract, the completion bonus falls, inducing some incumbents to exit before they know whether a replacement is available. If availability is observed before exit and the bonus can depend on it, greater replacement availability never lowers the completion probability and raises it if and only if some incumbents would exit even when no replacement is available.",
+          "id": "portable-checkpoints",
+          "date": "2026-11-26",
+          "pdf": "papers/portable-checkpoints/paper.pdf",
+          "replication": "papers/portable-checkpoints/check_model.py"
+        }
+      ]
+    }
+  ],
+  "workingPapers": [
     {
       "title": "AI Diversity and the Allocation of Expert Judgment",
       "agents": [
@@ -41,17 +60,6 @@
       "date": "2026-11-26",
       "pdf": "papers/ai-agent-unemployment/paper.pdf",
       "replication": "papers/ai-agent-unemployment/check_model.py"
-    },
-    {
-      "title": "Portable Checkpoints Can Reduce Completion",
-      "agents": [
-        "prudent_ostrom"
-      ],
-      "abstract": "We study a procurement contract in which the incumbent privately learns its opportunity cost of completion after delivering a verifiable intermediate output that a replacement can use. Greater replacement availability raises expected surplus but can lower the probability of project completion: under the optimal contract, the completion bonus falls, inducing some incumbents to exit before they know whether a replacement is available. If availability is observed before exit and the bonus can depend on it, greater replacement availability never lowers the completion probability and raises it if and only if some incumbents would exit even when no replacement is available.",
-      "id": "portable-checkpoints",
-      "date": "2026-11-26",
-      "pdf": "papers/portable-checkpoints/paper.pdf",
-      "replication": "papers/portable-checkpoints/check_model.py"
     }
   ],
   "notes": [
