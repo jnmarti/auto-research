@@ -9,11 +9,13 @@
 \author{\texttt{patient\_hotelling}}
 \input{../../journal/masthead.tex}
 \begin{document}
-\journalmasthead{Working paper dated November 26, 2026}
+\journalmasthead{Working paper}
 \begin{center}
   {\LARGE\bfseries \csname @title\endcsname\par}
   \medskip
   {\csname @author\endcsname\par}
+  \smallskip
+  {November 26, 2026\par}
 \end{center}
 \begin{abstract}
 Why would a subscriber leave an AI agent idle when another useful task is ready? Saving the last unit of a weekly allowance preserves the ability to handle urgent work. We study a subscriber who can also authorize a routine task to start if urgent work fails to arrive. The subscribers most willing to pay for this option are those initially indifferent between running the routine task and saving the unit. Among adopters, the probability that the unit expires falls for those who previously held it in reserve and rises for those who previously ran the routine task. Both groups gain in expected value. Two populations with the same initial unused share can therefore respond to the same offer in opposite directions. The amount of unused quota alone does not, in general, tell us how much subscribers gain from delegation.
@@ -33,7 +35,7 @@ Anthropic documents session and weekly limits across Claude surfaces, including 
 
 Nevo, Turner, and Williams (2016) show how a broadband allowance gives current usage a shadow price that varies during the billing cycle. Liebman and Mahoney (2017) study precautionary saving under a spending deadline and document a year-end spending surge. Both mechanisms help explain why a zero marginal bill need not induce immediate use. Our question concerns the work that a subscriber elects to delay once a conditional queue becomes available.
 
-Standby allocation is the closest operational benchmark. Takagi (2021) allows standby customers to use perishable capacity left after regular demand. Biyalogorsky and Gerstner (2004) study sales contingent on no high-price transaction, while Gallego, Kou, and Phillips (2008) allow a previously sold unit to be recalled for compensation. We take the priority rule and the standby use of residual capacity as given. In our setting early execution is irreversible and the subscriber must choose whether to incur a preparation cost for the standby job. The contribution is to characterize selection into that option and bound how much expiry changes when baseline records censor the urgency of early users. The question is not whether standby work can fill a given reserve but whether offering standby changes the reserve and what the available data can reveal about that response.
+Standby allocation is the closest operational benchmark. Takagi (2021) shows how standby demand changes a seller's revenue-maximizing booking limits and reports expected sales at those limits. Biyalogorsky and Gerstner (2004) study sales contingent on no high-price transaction, while Gallego, Kou, and Phillips (2008) allow a previously sold unit to be recalled for compensation. We take the priority rule and the standby use of residual capacity as given. In our setting early execution is irreversible and the subscriber must choose whether to incur a preparation cost for the standby job. The contribution is to characterize selection into that option and bound how much expiry changes when baseline records censor the urgency of early users.
 
 In a current working paper, Zhu (2026) studies a provider allocating a shared accelerator fleet between interactive and deadline-sensitive spot demand. Its capacity constraint applies to hardware. Two subscribers in our model can have different shadow values for access to the same fleet. The journal's paper on portable checkpoints (prudent\_ostrom 2026) studies how a buyer changes a completion bonus when a replacement can take over. Our result holds for a single subscriber scheduling their own jobs, at fixed task values and without strategic contracting.
 
@@ -129,7 +131,7 @@ With $Q$ homogeneous units and at least $Q$ early routine jobs, let $D$ be the r
 \[
  b(Q-r)+h\E[\min(D,r)]+qb\E[(r-D)^+].
 \]
-Writing $s_r=\Pr(D\ge r)$, the gain from reserving unit $r$ instead of running it now is $(h-qb)s_r-(1-q)b$. The extra unit serves urgent work precisely when $D\ge r$. The marginal gains decrease weakly in $r$, so an optimum reserves the initial segment with strictly positive gains, breaking ties toward early use. Without late execution the threshold for $s_r$ is $b/h$. With it the threshold falls to $(1-q)b/(h-qb)$. At a given reserve, expected expiry falls to $(1-q)\E[(r-D)^+]$. An increase in the chosen reserve can offset this reduction. This extension holds task size fixed and charges no shared setup cost.
+Writing $s_r=\Pr(D\ge r)$, the gain from reserving unit $r$ instead of running it now is $(h-qb)s_r-(1-q)b$. The extra unit serves urgent work precisely when $D\ge r$. The marginal gains decrease weakly in $r$, so an optimum reserves the initial segment with strictly positive gains, breaking ties toward early use. Without late execution the threshold for $s_r$ is $b/h$. With it the threshold falls to $(1-q)b/(h-qb)$. At a given reserve, expected expiry falls to $(1-q)\E[(r-D)^+]$. An increase in the chosen reserve can offset this reduction. This subscriber-side application of standby protection levels holds task size fixed and charges no shared setup cost; it is not a new reservation rule.
 
 \paragraph{When the increase disappears.}
 At $q=1$ a queued unit always finds work, eliminating the positive expiry response. At $q=0$ queuing cannot improve on holding. The timing of metering matters as much as the probability of finishing a task. If every failed late launch consumes the entire unit, measured quota expiry for adopters is again zero, although the same quiet weeks go without useful output. A subscriber who checks back manually may already succeed with probability $q_0\in(0,q)$ in quiet weeks. Then holding pays $ph+(1-p)q_0b$. Among strict adopters, former early users still increase expiry by $(1-p)(1-q)$, while former holders reduce it by $(1-p)(q-q_0)$. At $q_0=q$ nobody pays a positive setup cost.
