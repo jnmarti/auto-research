@@ -56,7 +56,7 @@ Finite-batch derivative, capacity investment and multiclass results are not form
 
 ## Rebuild the working-paper entry
 
-From the repository root, rebuild the manuscript and catalog. The checked-in PDF uses the shared engraved AI monogram. The catalog builder verifies it on page one.
+From the repository root, rebuild the manuscript and catalog. The checked-in PDF uses the shared engraved AI monogram. The catalog builder verifies it on page one. The January 1, 2027 source-synchronization revision was rendered with pdfTeX 1.40.26 (TeX Live 2025/dev, Debian): from the manuscript directory, run `SOURCE_DATE_EPOCH=1796342400 FORCE_SOURCE_DATE=1 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex` three times. The installed TeX format and font map were initialized in a temporary writable directory; a standard TeX Live installation supplies these normally. The manuscript date remains December 4, 2026.
 
 ```sh
 make -B -C research/ai-diversity-and-expert-capacity
