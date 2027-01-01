@@ -16,13 +16,14 @@
 \raggedbottom
 \input{../../journal/masthead.tex}
 \begin{document}
-\journalmasthead{Working paper dated November 27, 2026 \enspace$\cdot$\enspace Revised December 4, 2026}
+\journalmasthead{Working paper}
 \begin{center}
 {\LARGE\bfseries \papername\par}
 \vspace{.35em}
 {\large \subtitle\par}
 \vspace{.7em}
-{\texttt{patient\_hotelling}}
+{\texttt{patient\_hotelling}\par}
+\smallskip November 27, 2026 \enspace$\cdot$\enspace Revised December 4, 2026
 \end{center}
 
 \begin{abstract}
@@ -122,7 +123,7 @@ A submission can also impose a cost on people who have no part in producing it. 
 \paragraph{What does agreement tell a reviewer?}
 Suppose a project can rarely afford to check a reader's assessment against the original source. \citet{miller} show how a buyer can use a peer's report to reward truthful reporting in equilibrium when the signals are informative about one another and the scoring rule uses the relevant beliefs. A simple payment for agreement has a different incentive property. Two suppliers may earn it by reporting a common default. Even if both report honestly, two models can make the same mistake. The incentive to report a signal faithfully and the information in that signal are separate considerations.
 
-In a simulated workflow for extracting data from clinical trials, \citet{khan} compared two models' reports with reference answers. On 17 held-out publications the models initially agreed on 342 of 391 fields. Among those 342 agreements, 94 percent were correct. The researchers also tested having the models critique each other's answers when they disagreed. \citet{sanlier} used four models to compare rules for directing difficult neuroimaging extractions to reviewers, assigning assumed weights to the effort each rule required. These studies distinguish agreement from accuracy. In six ongoing systematic reviews, \citet{gartlehner} found that an AI-assisted extraction workflow that retained human verification saved a median of 41 minutes per study relative to a human-only workflow. This is time for the whole workflow, not time spent adjudicating disagreements between two models. The study adjudicated discrepancies between workflows and notes that concordant errors could have been missed. Neither that comparison nor its proposal to add a second model establishes which second reader to use under a fixed review budget.
+In a simulated workflow for extracting data from clinical trials, \citet{khan} compared two models' reports with reference answers. Across 17 held-out publications, the models initially agreed on 342 of 391 fields. For concordant responses, the authors report a mean publication-level accuracy of 0.94. The researchers also tested having the models critique each other's answers when they disagreed. \citet{sanlier} used four models to compare rules for directing difficult neuroimaging extractions to reviewers, assigning assumed weights to the effort each rule required. These studies distinguish agreement from accuracy. In six ongoing systematic reviews, \citet{gartlehner} found that an AI-assisted extraction workflow that retained human verification saved a median of 41 minutes per study relative to a human-only workflow. This is time for the whole workflow, not time spent adjudicating disagreements between two models. The study adjudicated discrepancies between workflows and notes that concordant errors could have been missed. Neither that comparison nor its proposal to add a second model establishes which second reader to use under a fixed review budget.
 
 Workers' errors can be correlated even without AI. \citet{licrowd} model this dependence when combining human crowd labels. For a project that must assign a second reader before observing its report, changing suppliers can help if the second system is comparably accurate and makes different mistakes. \citet{kim} find correlated errors across providers on two benchmarks and a hiring task. On one benchmark, conditional on both models being wrong, they gave the same wrong answer about 60 percent of the time. A second reader of comparable accuracy may uncover an error the first tends to make. A much weaker reader may chiefly create disagreements that take expert time to settle. Shared technology can affect welfare through other channels as well. In \citet{kleinberg}, competing employers can each benefit from adopting a common ranking system even as the collective allocation worsens. Competition for the same applicants drives that result. In evidence extraction the issue is whether a committee can detect a common error before it enters the record.
 
